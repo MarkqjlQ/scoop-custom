@@ -1,0 +1,33 @@
+{
+  "version": "2.47.2026112701",
+  "description": "Zspace private cloud NAS desktop client",
+  "homepage": "https://www.zspace.cn/",
+  "license": "Freeware",
+  "architecture": {
+    "64bit": {
+      "url": "https://update.zenithspace.net/app/APP_ZSPACE_DESKTOP_WIN/V2.47.2026112701/zspace/1796205841/zspace_windows_2.47.2026112701_112716.exe",
+      "hash": "2ec43a0780ec3f68bd93c9be292253b72c71af4af749d49abad92fd1e7fc187c"
+    }
+  },
+  "pre_install": [
+    "$installer = Get-ChildItem -LiteralPath $dir -Filter *.exe | Select-Object -First 1",
+    "New-Item -ItemType Directory -Path \"$dir\\nsis\" -Force | Out-Null",
+    "Expand-7zipArchive -Path $installer.FullName -DestinationPath \"$dir\\nsis\"",
+    "$inner = Get-ChildItem -LiteralPath \"$dir\\nsis\" -Recurse -Filter app-64.7z | Select-Object -First 1",
+    "Expand-7zipArchive -Path $inner.FullName -DestinationPath $dir",
+    "Remove-Item -LiteralPath \"$dir\\nsis\" -Recurse -Force",
+    "Remove-Item -LiteralPath $installer.FullName -Force"
+  ],
+  "shortcuts": [
+    [
+      "极空间.exe",
+      "极空间"
+    ]
+  ],
+  "notes": "Extracted from the signed official installer. Explorer context-menu upload and sync icon overlays are installer-only features and are not registered by this manifest.",
+  "checkver": {
+    "url": "https://upgrade.zenithspace.net/upgrade_server/v2/check_upgrade?app_id=APP_ZSPACE_DESKTOP_WIN&app_version=V0.0.0&nas_id=&plat=app&channel=zspace&skip_app_sync_upgrade=1",
+    "jsonpath": "$.data.app_version",
+    "regex": "^V(?<version>\\d+(?:\\.\\d+)+)$"
+  }
+}
