@@ -1,0 +1,121 @@
+name: Probe software versions
+
+on:
+  schedule:
+    - cron: '11 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/probe-versions.yml'
+      - 'tools/probe-versions.ps1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: probe-versions
+  cancel-in-progress: false
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: win
+            runner: windows-latest
+          - os: macos
+            runner: macos-latest
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - name: Checkout bucket repository
+        uses: actions/checkout@v7
+
+      - name: Download apps.csv from private Obisi repository
+        shell: pwsh
+        env:
+          OBISI_READ_TOKEN: ${{ secrets.OBISI_READ_TOKEN }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:OBISI_READ_TOKEN)) {
+            throw 'OBISI_READ_TOKEN secret is missing or empty'
+          }
+          $dest = Join-Path $env:RUNNER_TEMP 'apps.csv'
+          $headers = @{
+            Authorization = "Bearer $($env:OBISI_READ_TOKEN)"
+            Accept        = 'application/vnd.github.raw'
+            'User-Agent'  = 'scoop-custom-probe'
+          }
+          $uri = 'https://api.github.com/repos/MarkqjlQ/Obisi/contents/opencode/skills/vlocal-systemsoft/database/apps.csv?ref=main'
+          Invoke-WebRequest -Uri $uri -Headers $headers -OutFile $dest -TimeoutSec 60
+          if (-not (Test-Path -LiteralPath $dest -PathType Leaf)) { throw 'apps.csv download failed' }
+          Write-Output 'apps.csv downloaded'
+
+      - name: Build probe JSON
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          $apps = Join-Path $env:RUNNER_TEMP 'apps.csv'
+          $out = Join-Path $env:RUNNER_TEMP ("probe-" + '${{ matrix.os }}' + '.json')
+          ./tools/probe-versions.ps1 -AppsCsv $apps -Os '${{ matrix.os }}' -OutputPath $out
+          if (-not (Test-Path -LiteralPath $out -PathType Leaf)) { throw 'probe JSON was not produced' }
+
+      - name: Upload probe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: probe-${{ matrix.os }}
+          path: ${{ runner.temp }}/probe-${{ matrix.os }}.json
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout bucket repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Download probe artifacts
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: probe-*
+          path: artifacts
+          merge-multiple: true
+
+      - name: Publish probe files to probe branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(artifacts/probe-*.json)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No probe artifacts produced; nothing to publish"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin probe >/dev/null 2>&1; then
+            git fetch origin probe
+            git checkout -B probe origin/probe
+          else
+            git checkout --orphan probe
+            git rm -rf --cached . >/dev/null 2>&1 || true
+            rm -rf .github tools bucket README.md || true
+          fi
+          mkdir -p probe
+          for f in "${files[@]}"; do
+            cp "$f" "probe/$(basename "$f")"
+          done
+          git add probe
+          if git diff --cached --quiet; then
+            echo "No probe changes"
+            exit 0
+          fi
+          git commit -m "probe: update $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push origin probe
