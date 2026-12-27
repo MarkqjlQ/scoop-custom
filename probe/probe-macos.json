@@ -1,0 +1,343 @@
+{
+  "schema_version": "v1",
+  "os": "macos",
+  "generated_at": "2026-12-27T08:44:32Z",
+  "targets_fingerprint": "de1819b5de35235748aad29d11a0fca2a6793082e6c4d7a9ce878357b4195116",
+  "entries": [
+    {
+      "app_id": "vscode",
+      "os": "macos",
+      "manager": "cask",
+      "package": "visual-studio-code",
+      "bucket": "",
+      "selfupdate": "n",
+      "manager_candidate": "1.151.1",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://formulae.brew.sh/api/cask/visual-studio-code.json"
+        }
+      ],
+      "checked_at": "2026-12-27T08:44:32Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "obsidian",
+      "os": "macos",
+      "manager": "cask",
+      "package": "obsidian",
+      "bucket": "",
+      "selfupdate": "y",
+      "manager_candidate": "1.16.2",
+      "app_upstream": "",
+      "benchmark": "1.16.2",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://formulae.brew.sh/api/cask/obsidian.json"
+        }
+      ],
+      "checked_at": "2026-12-27T08:44:32Z",
+      "status": "ok",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "opencode-desktop",
+      "os": "macos",
+      "manager": "cask",
+      "package": "opencode-desktop",
+      "bucket": "",
+      "selfupdate": "y",
+      "manager_candidate": "2.6.7",
+      "app_upstream": "",
+      "benchmark": "2.6.7",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://formulae.brew.sh/api/cask/opencode-desktop.json"
+        }
+      ],
+      "checked_at": "2026-12-27T08:44:32Z",
+      "status": "ok",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "opencode",
+      "os": "macos",
+      "manager": "brew",
+      "package": "opencode",
+      "bucket": "",
+      "selfupdate": "n",
+      "manager_candidate": "2.5.1",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://formulae.brew.sh/api/formula/opencode.json"
+        }
+      ],
+      "checked_at": "2026-12-27T08:44:32Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "zspace",
+      "os": "macos",
+      "manager": "cask",
+      "package": "zspace",
+      "bucket": "",
+      "selfupdate": "n",
+      "manager_candidate": "2.47.2026112701,1796205420,112716",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://formulae.brew.sh/api/cask/zspace.json"
+        }
+      ],
+      "checked_at": "2026-12-27T08:44:32Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "flclash",
+      "os": "macos",
+      "manager": "cask",
+      "package": "chen08209/tap/flclash",
+      "bucket": "",
+      "selfupdate": "y",
+      "manager_candidate": "",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [],
+      "checked_at": "2026-12-27T08:44:32Z",
+      "status": "error",
+      "note": "manager error: manager probe failed: Response status code does not indicate success: 404 (Not Found).; app_upstream error: manager metadata unavailable for upstream lookup"
+    },
+    {
+      "app_id": "maccy",
+      "os": "macos",
+      "manager": "cask",
+      "package": "maccy",
+      "bucket": "",
+      "selfupdate": "n",
+      "manager_candidate": "2.8.0",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://formulae.brew.sh/api/cask/maccy.json"
+        }
+      ],
+      "checked_at": "2026-12-27T08:44:32Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "git",
+      "os": "macos",
+      "manager": "brew",
+      "package": "git",
+      "bucket": "",
+      "selfupdate": "n",
+      "manager_candidate": "2.98.0",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://formulae.brew.sh/api/formula/git.json"
+        }
+      ],
+      "checked_at": "2026-12-27T08:44:32Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "python312",
+      "os": "macos",
+      "manager": "brew",
+      "package": "python@3.12",
+      "bucket": "",
+      "selfupdate": "n",
+      "manager_candidate": "3.12.16",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://formulae.brew.sh/api/formula/python%403.12.json"
+        }
+      ],
+      "checked_at": "2026-12-27T08:44:32Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "keepassxc",
+      "os": "macos",
+      "manager": "cask",
+      "package": "keepassxc",
+      "bucket": "",
+      "selfupdate": "n",
+      "manager_candidate": "2.8.0,2.8.0-1",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://formulae.brew.sh/api/cask/keepassxc.json"
+        }
+      ],
+      "checked_at": "2026-12-27T08:44:32Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "coteditor",
+      "os": "macos",
+      "manager": "cask",
+      "package": "coteditor",
+      "bucket": "",
+      "selfupdate": "n",
+      "manager_candidate": "7.2.1",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://formulae.brew.sh/api/cask/coteditor.json"
+        }
+      ],
+      "checked_at": "2026-12-27T08:44:32Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "raycast",
+      "os": "macos",
+      "manager": "cask",
+      "package": "raycast",
+      "bucket": "",
+      "selfupdate": "n",
+      "manager_candidate": "2.18.1.0",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://formulae.brew.sh/api/cask/raycast.json"
+        }
+      ],
+      "checked_at": "2026-12-27T08:44:32Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "iina",
+      "os": "macos",
+      "manager": "cask",
+      "package": "iina",
+      "bucket": "",
+      "selfupdate": "n",
+      "manager_candidate": "1.5.2",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://formulae.brew.sh/api/cask/iina.json"
+        }
+      ],
+      "checked_at": "2026-12-27T08:44:32Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "spotify",
+      "os": "macos",
+      "manager": "cask",
+      "package": "spotify",
+      "bucket": "",
+      "selfupdate": "y",
+      "manager_candidate": "1.3.14.3042",
+      "app_upstream": "",
+      "benchmark": "1.3.14.3042",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://formulae.brew.sh/api/cask/spotify.json"
+        }
+      ],
+      "checked_at": "2026-12-27T08:44:32Z",
+      "status": "ok",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "letos",
+      "os": "macos",
+      "manager": "cask",
+      "package": "letos",
+      "bucket": "",
+      "selfupdate": "n",
+      "manager_candidate": "4.0.4",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://formulae.brew.sh/api/cask/letos.json"
+        }
+      ],
+      "checked_at": "2026-12-27T08:44:32Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "beekeeper-studio",
+      "os": "macos",
+      "manager": "cask",
+      "package": "beekeeper-studio",
+      "bucket": "",
+      "selfupdate": "y",
+      "manager_candidate": "6.3.7",
+      "app_upstream": "",
+      "benchmark": "6.3.7",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://formulae.brew.sh/api/cask/beekeeper-studio.json"
+        }
+      ],
+      "checked_at": "2026-12-27T08:44:32Z",
+      "status": "ok",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "gitcomet",
+      "os": "macos",
+      "manager": "cask",
+      "package": "gitcomet",
+      "bucket": "",
+      "selfupdate": "n",
+      "manager_candidate": "0.4.0",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://formulae.brew.sh/api/cask/gitcomet.json"
+        }
+      ],
+      "checked_at": "2026-12-27T08:44:32Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    }
+  ]
+}
