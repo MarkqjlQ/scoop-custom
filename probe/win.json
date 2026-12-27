@@ -1,7 +1,7 @@
 {
   "schema_version": "v1",
   "os": "win",
-  "generated_at": "2026-12-27T08:45:42Z",
+  "generated_at": "2026-12-27T09:01:55Z",
   "targets_fingerprint": "238276b9297ae098a6b8fb3b0e34b51f53f078dd5a5d696d69ba8d78bd2ffe08",
   "entries": [
     {
@@ -24,7 +24,7 @@
           "url": "https://api.github.com/repos/Koimsurai/Arke/releases/latest"
         }
       ],
-      "checked_at": "2026-12-27T08:45:42Z",
+      "checked_at": "2026-12-27T09:01:55Z",
       "status": "ok",
       "note": ""
     },
@@ -35,22 +35,13 @@
       "package": "Flow-Launcher.Flow-Launcher",
       "bucket": "",
       "selfupdate": "n",
-      "manager_candidate": "2.1.4",
-      "app_upstream": "2.1.4",
-      "benchmark": "2.1.4",
-      "sources": [
-        {
-          "type": "manager",
-          "url": "https://github.com/microsoft/winget-pkgs"
-        },
-        {
-          "type": "app_upstream",
-          "url": "https://api.github.com/repos/Flow-Launcher/Flow.Launcher/releases/latest"
-        }
-      ],
-      "checked_at": "2026-12-27T08:45:42Z",
-      "status": "ok",
-      "note": ""
+      "manager_candidate": "",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [],
+      "checked_at": "2026-12-27T09:01:55Z",
+      "status": "error",
+      "note": "manager error: winget show failed with exit code -1978335230; app_upstream error: manager metadata unavailable for upstream lookup"
     },
     {
       "app_id": "everything",
@@ -59,18 +50,13 @@
       "package": "voidtools.Everything",
       "bucket": "",
       "selfupdate": "n",
-      "manager_candidate": "1.4.1.1032",
+      "manager_candidate": "",
       "app_upstream": "",
       "benchmark": "",
-      "sources": [
-        {
-          "type": "manager",
-          "url": "https://github.com/microsoft/winget-pkgs"
-        }
-      ],
-      "checked_at": "2026-12-27T08:45:42Z",
-      "status": "no-source",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "sources": [],
+      "checked_at": "2026-12-27T09:01:55Z",
+      "status": "error",
+      "note": "manager error: winget show failed with exit code -1978335230; app_upstream error: manager metadata unavailable for upstream lookup"
     },
     {
       "app_id": "vscode",
@@ -79,18 +65,13 @@
       "package": "Microsoft.VisualStudioCode",
       "bucket": "",
       "selfupdate": "n",
-      "manager_candidate": "1.151.1",
+      "manager_candidate": "",
       "app_upstream": "",
       "benchmark": "",
-      "sources": [
-        {
-          "type": "manager",
-          "url": "https://github.com/microsoft/winget-pkgs"
-        }
-      ],
-      "checked_at": "2026-12-27T08:45:42Z",
-      "status": "no-source",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "sources": [],
+      "checked_at": "2026-12-27T09:01:55Z",
+      "status": "error",
+      "note": "manager error: winget show failed with exit code -1978335230; app_upstream error: manager metadata unavailable for upstream lookup"
     },
     {
       "app_id": "obsidian",
@@ -108,7 +89,7 @@
           "url": "https://raw.githubusercontent.com/ScoopInstaller/Extras/master/bucket/obsidian.json"
         }
       ],
-      "checked_at": "2026-12-27T08:45:42Z",
+      "checked_at": "2026-12-27T09:01:55Z",
       "status": "ok",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -119,18 +100,13 @@
       "package": "Anomaly.OpenCode.Desktop",
       "bucket": "",
       "selfupdate": "y",
-      "manager_candidate": "2.6.7",
+      "manager_candidate": "",
       "app_upstream": "",
-      "benchmark": "2.6.7",
-      "sources": [
-        {
-          "type": "manager",
-          "url": "https://github.com/microsoft/winget-pkgs"
-        }
-      ],
-      "checked_at": "2026-12-27T08:45:42Z",
-      "status": "ok",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "benchmark": "",
+      "sources": [],
+      "checked_at": "2026-12-27T09:01:55Z",
+      "status": "error",
+      "note": "manager error: winget show failed with exit code -1978335230; app_upstream error: manager metadata unavailable for upstream lookup"
     },
     {
       "app_id": "opencode",
@@ -148,7 +124,7 @@
           "url": "https://raw.githubusercontent.com/ScoopInstaller/Main/master/bucket/opencode.json"
         }
       ],
-      "checked_at": "2026-12-27T08:45:42Z",
+      "checked_at": "2026-12-27T09:01:55Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -168,7 +144,7 @@
           "url": "https://community.chocolatey.org/api/v2/FindPackagesById()?id='tinymediamanager'"
         }
       ],
-      "checked_at": "2026-12-27T08:45:42Z",
+      "checked_at": "2026-12-27T09:01:55Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -179,22 +155,13 @@
       "package": "chen08209.FlClash",
       "bucket": "",
       "selfupdate": "y",
-      "manager_candidate": "0.9.7+2026122018",
-      "app_upstream": "0.9.7",
-      "benchmark": "0.9.7+2026122018",
-      "sources": [
-        {
-          "type": "manager",
-          "url": "https://github.com/microsoft/winget-pkgs"
-        },
-        {
-          "type": "app_upstream",
-          "url": "https://api.github.com/repos/concord-net/FlClash/releases/latest"
-        }
-      ],
-      "checked_at": "2026-12-27T08:45:42Z",
-      "status": "ok",
-      "note": ""
+      "manager_candidate": "",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [],
+      "checked_at": "2026-12-27T09:01:55Z",
+      "status": "error",
+      "note": "manager error: winget show failed with exit code -1978335230; app_upstream error: manager metadata unavailable for upstream lookup"
     },
     {
       "app_id": "sumatrapdf",
@@ -203,22 +170,13 @@
       "package": "SumatraPDF.SumatraPDF",
       "bucket": "",
       "selfupdate": "n",
-      "manager_candidate": "3.6.1",
-      "app_upstream": "3.6.1rel",
-      "benchmark": "3.6.1rel",
-      "sources": [
-        {
-          "type": "manager",
-          "url": "https://github.com/microsoft/winget-pkgs"
-        },
-        {
-          "type": "app_upstream",
-          "url": "https://api.github.com/repos/sumatrapdfreader/sumatrapdf/releases/latest"
-        }
-      ],
-      "checked_at": "2026-12-27T08:45:42Z",
-      "status": "ok",
-      "note": ""
+      "manager_candidate": "",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [],
+      "checked_at": "2026-12-27T09:01:55Z",
+      "status": "error",
+      "note": "manager error: winget show failed with exit code -1978335230; app_upstream error: manager metadata unavailable for upstream lookup"
     },
     {
       "app_id": "pdfgear",
@@ -227,18 +185,13 @@
       "package": "PDFgear.PDFgear",
       "bucket": "",
       "selfupdate": "n",
-      "manager_candidate": "3.0.2",
+      "manager_candidate": "",
       "app_upstream": "",
       "benchmark": "",
-      "sources": [
-        {
-          "type": "manager",
-          "url": "https://github.com/microsoft/winget-pkgs"
-        }
-      ],
-      "checked_at": "2026-12-27T08:45:42Z",
-      "status": "no-source",
-      "note": "app_upstream no-source: homepage metadata missing"
+      "sources": [],
+      "checked_at": "2026-12-27T09:01:55Z",
+      "status": "error",
+      "note": "manager error: winget show failed with exit code -1978335230; app_upstream error: manager metadata unavailable for upstream lookup"
     },
     {
       "app_id": "7zip",
@@ -256,7 +209,7 @@
           "url": "https://raw.githubusercontent.com/ScoopInstaller/Main/master/bucket/7zip.json"
         }
       ],
-      "checked_at": "2026-12-27T08:45:42Z",
+      "checked_at": "2026-12-27T09:01:55Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -276,7 +229,7 @@
           "url": "https://raw.githubusercontent.com/MarkqjlQ/scoop-custom/main/bucket/zspace.json"
         }
       ],
-      "checked_at": "2026-12-27T08:45:42Z",
+      "checked_at": "2026-12-27T09:01:55Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -296,7 +249,7 @@
           "url": "https://raw.githubusercontent.com/ScoopInstaller/Main/master/bucket/git.json"
         }
       ],
-      "checked_at": "2026-12-27T08:45:42Z",
+      "checked_at": "2026-12-27T09:01:55Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -307,18 +260,13 @@
       "package": "Python.Python.3.12",
       "bucket": "",
       "selfupdate": "n",
-      "manager_candidate": "3.12.10",
+      "manager_candidate": "",
       "app_upstream": "",
       "benchmark": "",
-      "sources": [
-        {
-          "type": "manager",
-          "url": "https://github.com/microsoft/winget-pkgs"
-        }
-      ],
-      "checked_at": "2026-12-27T08:45:42Z",
-      "status": "no-source",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "sources": [],
+      "checked_at": "2026-12-27T09:01:55Z",
+      "status": "error",
+      "note": "manager error: winget show failed with exit code -1978335230; app_upstream error: manager metadata unavailable for upstream lookup"
     },
     {
       "app_id": "keepassxc",
@@ -327,18 +275,13 @@
       "package": "KeePassXCTeam.KeePassXC",
       "bucket": "",
       "selfupdate": "n",
-      "manager_candidate": "2.8.0",
+      "manager_candidate": "",
       "app_upstream": "",
       "benchmark": "",
-      "sources": [
-        {
-          "type": "manager",
-          "url": "https://github.com/microsoft/winget-pkgs"
-        }
-      ],
-      "checked_at": "2026-12-27T08:45:42Z",
-      "status": "no-source",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "sources": [],
+      "checked_at": "2026-12-27T09:01:55Z",
+      "status": "error",
+      "note": "manager error: winget show failed with exit code -1978335230; app_upstream error: manager metadata unavailable for upstream lookup"
     },
     {
       "app_id": "steam",
@@ -347,18 +290,13 @@
       "package": "Valve.Steam",
       "bucket": "",
       "selfupdate": "y",
-      "manager_candidate": "2.10.91.91",
+      "manager_candidate": "",
       "app_upstream": "",
-      "benchmark": "2.10.91.91",
-      "sources": [
-        {
-          "type": "manager",
-          "url": "https://github.com/microsoft/winget-pkgs"
-        }
-      ],
-      "checked_at": "2026-12-27T08:45:42Z",
-      "status": "ok",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "benchmark": "",
+      "sources": [],
+      "checked_at": "2026-12-27T09:01:55Z",
+      "status": "error",
+      "note": "manager error: winget show failed with exit code -1978335230; app_upstream error: manager metadata unavailable for upstream lookup"
     },
     {
       "app_id": "notepad4",
@@ -380,7 +318,7 @@
           "url": "https://api.github.com/repos/zufuliu/notepad4/releases/latest"
         }
       ],
-      "checked_at": "2026-12-27T08:45:42Z",
+      "checked_at": "2026-12-27T09:01:55Z",
       "status": "ok",
       "note": ""
     },
@@ -404,7 +342,7 @@
           "url": "https://api.github.com/repos/mpvnet-player/mpv.net/releases/latest"
         }
       ],
-      "checked_at": "2026-12-27T08:45:42Z",
+      "checked_at": "2026-12-27T09:01:55Z",
       "status": "ok",
       "note": ""
     },
@@ -424,7 +362,7 @@
           "url": "https://raw.githubusercontent.com/ScoopInstaller/Extras/master/bucket/spotify.json"
         }
       ],
-      "checked_at": "2026-12-27T08:45:42Z",
+      "checked_at": "2026-12-27T09:01:55Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -444,7 +382,7 @@
           "url": "https://raw.githubusercontent.com/ScoopInstaller/Extras/master/bucket/letos.json"
         }
       ],
-      "checked_at": "2026-12-27T08:45:42Z",
+      "checked_at": "2026-12-27T09:01:55Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -464,7 +402,7 @@
           "url": "https://raw.githubusercontent.com/ScoopInstaller/Extras/master/bucket/beekeeper-studio.json"
         }
       ],
-      "checked_at": "2026-12-27T08:45:42Z",
+      "checked_at": "2026-12-27T09:01:55Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -475,22 +413,13 @@
       "package": "Ray-lea.Argus",
       "bucket": "",
       "selfupdate": "y",
-      "manager_candidate": "0.9.2",
-      "app_upstream": "0.9.2",
-      "benchmark": "0.9.2",
-      "sources": [
-        {
-          "type": "manager",
-          "url": "https://github.com/microsoft/winget-pkgs"
-        },
-        {
-          "type": "app_upstream",
-          "url": "https://api.github.com/repos/Ray-lea/Argus/releases/latest"
-        }
-      ],
-      "checked_at": "2026-12-27T08:45:42Z",
-      "status": "ok",
-      "note": ""
+      "manager_candidate": "",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [],
+      "checked_at": "2026-12-27T09:01:55Z",
+      "status": "error",
+      "note": "manager error: winget show failed with exit code -1978335230; app_upstream error: manager metadata unavailable for upstream lookup"
     },
     {
       "app_id": "gitcomet",
@@ -499,18 +428,13 @@
       "package": "AutoExplore.GitComet",
       "bucket": "",
       "selfupdate": "n",
-      "manager_candidate": "0.3.6",
+      "manager_candidate": "",
       "app_upstream": "",
       "benchmark": "",
-      "sources": [
-        {
-          "type": "manager",
-          "url": "https://github.com/microsoft/winget-pkgs"
-        }
-      ],
-      "checked_at": "2026-12-27T08:45:42Z",
-      "status": "no-source",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "sources": [],
+      "checked_at": "2026-12-27T09:01:55Z",
+      "status": "error",
+      "note": "manager error: winget show failed with exit code -1978335230; app_upstream error: manager metadata unavailable for upstream lookup"
     },
     {
       "app_id": "betterbird",
@@ -519,18 +443,13 @@
       "package": "Betterbird.Betterbird",
       "bucket": "",
       "selfupdate": "n",
-      "manager_candidate": "153.9.0",
+      "manager_candidate": "",
       "app_upstream": "",
       "benchmark": "",
-      "sources": [
-        {
-          "type": "manager",
-          "url": "https://github.com/microsoft/winget-pkgs"
-        }
-      ],
-      "checked_at": "2026-12-27T08:45:42Z",
-      "status": "no-source",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "sources": [],
+      "checked_at": "2026-12-27T09:01:55Z",
+      "status": "error",
+      "note": "manager error: winget show failed with exit code -1978335230; app_upstream error: manager metadata unavailable for upstream lookup"
     },
     {
       "app_id": "geekuninstaller",
@@ -548,7 +467,7 @@
           "url": "https://raw.githubusercontent.com/ScoopInstaller/Extras/master/bucket/geekuninstaller.json"
         }
       ],
-      "checked_at": "2026-12-27T08:45:42Z",
+      "checked_at": "2026-12-27T09:01:55Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -572,7 +491,7 @@
           "url": "https://api.github.com/repos/fursonek/smooth/releases/latest"
         }
       ],
-      "checked_at": "2026-12-27T08:45:42Z",
+      "checked_at": "2026-12-27T09:01:55Z",
       "status": "ok",
       "note": ""
     }
