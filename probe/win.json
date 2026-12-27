@@ -1,0 +1,580 @@
+{
+  "schema_version": "v1",
+  "os": "win",
+  "generated_at": "2026-12-27T08:35:43Z",
+  "targets_fingerprint": "238276b9297ae098a6b8fb3b0e34b51f53f078dd5a5d696d69ba8d78bd2ffe08",
+  "entries": [
+    {
+      "app_id": "arke",
+      "os": "win",
+      "manager": "scoop",
+      "package": "arke",
+      "bucket": "arke",
+      "selfupdate": "n",
+      "manager_candidate": "0.15.1",
+      "app_upstream": "0.15.1",
+      "benchmark": "0.15.1",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://raw.githubusercontent.com/Koimsurai/scoop-bucket/master/bucket/arke.json"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://api.github.com/repos/Koimsurai/Arke/releases/latest"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "app_id": "flow-launcher",
+      "os": "win",
+      "manager": "winget",
+      "package": "Flow-Launcher.Flow-Launcher",
+      "bucket": "",
+      "selfupdate": "n",
+      "manager_candidate": "2.1.4",
+      "app_upstream": "2.1.4",
+      "benchmark": "2.1.4",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://github.com/microsoft/winget-pkgs"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://api.github.com/repos/Flow-Launcher/Flow.Launcher/releases/latest"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "app_id": "everything",
+      "os": "win",
+      "manager": "winget",
+      "package": "voidtools.Everything",
+      "bucket": "",
+      "selfupdate": "n",
+      "manager_candidate": "1.4.1.1032",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://github.com/microsoft/winget-pkgs"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "vscode",
+      "os": "win",
+      "manager": "winget",
+      "package": "Microsoft.VisualStudioCode",
+      "bucket": "",
+      "selfupdate": "n",
+      "manager_candidate": "1.151.1",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://github.com/microsoft/winget-pkgs"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "obsidian",
+      "os": "win",
+      "manager": "scoop",
+      "package": "obsidian",
+      "bucket": "extras",
+      "selfupdate": "y",
+      "manager_candidate": "1.16.2",
+      "app_upstream": "",
+      "benchmark": "1.16.2",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://raw.githubusercontent.com/ScoopInstaller/Extras/master/bucket/obsidian.json"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "ok",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "opencode-desktop",
+      "os": "win",
+      "manager": "winget",
+      "package": "Anomaly.OpenCode.Desktop",
+      "bucket": "",
+      "selfupdate": "y",
+      "manager_candidate": "2.6.7",
+      "app_upstream": "",
+      "benchmark": "2.6.7",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://github.com/microsoft/winget-pkgs"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "ok",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "opencode",
+      "os": "win",
+      "manager": "scoop",
+      "package": "opencode",
+      "bucket": "main",
+      "selfupdate": "n",
+      "manager_candidate": "2.6.7",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://raw.githubusercontent.com/ScoopInstaller/Main/master/bucket/opencode.json"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "tinymediamanager",
+      "os": "win",
+      "manager": "choco",
+      "package": "tinymediamanager",
+      "bucket": "",
+      "selfupdate": "n",
+      "manager_candidate": "5.3.6",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://community.chocolatey.org/api/v2/FindPackagesById()?id='tinymediamanager'"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "flclash",
+      "os": "win",
+      "manager": "winget",
+      "package": "chen08209.FlClash",
+      "bucket": "",
+      "selfupdate": "y",
+      "manager_candidate": "0.9.7+2026122018",
+      "app_upstream": "0.9.7",
+      "benchmark": "0.9.7+2026122018",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://github.com/microsoft/winget-pkgs"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://api.github.com/repos/concord-net/FlClash/releases/latest"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "app_id": "sumatrapdf",
+      "os": "win",
+      "manager": "winget",
+      "package": "SumatraPDF.SumatraPDF",
+      "bucket": "",
+      "selfupdate": "n",
+      "manager_candidate": "3.6.1",
+      "app_upstream": "3.6.1rel",
+      "benchmark": "3.6.1rel",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://github.com/microsoft/winget-pkgs"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://api.github.com/repos/sumatrapdfreader/sumatrapdf/releases/latest"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "app_id": "pdfgear",
+      "os": "win",
+      "manager": "winget",
+      "package": "PDFgear.PDFgear",
+      "bucket": "",
+      "selfupdate": "n",
+      "manager_candidate": "3.0.2",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://github.com/microsoft/winget-pkgs"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: homepage metadata missing"
+    },
+    {
+      "app_id": "7zip",
+      "os": "win",
+      "manager": "scoop",
+      "package": "7zip",
+      "bucket": "main",
+      "selfupdate": "n",
+      "manager_candidate": "26.06",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://raw.githubusercontent.com/ScoopInstaller/Main/master/bucket/7zip.json"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "zspace",
+      "os": "win",
+      "manager": "scoop",
+      "package": "zspace",
+      "bucket": "custom",
+      "selfupdate": "n",
+      "manager_candidate": "2.47.2026112701",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://raw.githubusercontent.com/MarkqjlQ/scoop-custom/main/bucket/zspace.json"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "git",
+      "os": "win",
+      "manager": "scoop",
+      "package": "git",
+      "bucket": "main",
+      "selfupdate": "n",
+      "manager_candidate": "2.56.1.2",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://raw.githubusercontent.com/ScoopInstaller/Main/master/bucket/git.json"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "python312",
+      "os": "win",
+      "manager": "winget",
+      "package": "Python.Python.3.12",
+      "bucket": "",
+      "selfupdate": "n",
+      "manager_candidate": "3.12.10",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://github.com/microsoft/winget-pkgs"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "keepassxc",
+      "os": "win",
+      "manager": "winget",
+      "package": "KeePassXCTeam.KeePassXC",
+      "bucket": "",
+      "selfupdate": "n",
+      "manager_candidate": "2.8.0",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://github.com/microsoft/winget-pkgs"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "steam",
+      "os": "win",
+      "manager": "winget",
+      "package": "Valve.Steam",
+      "bucket": "",
+      "selfupdate": "y",
+      "manager_candidate": "2.10.91.91",
+      "app_upstream": "",
+      "benchmark": "2.10.91.91",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://github.com/microsoft/winget-pkgs"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "ok",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "notepad4",
+      "os": "win",
+      "manager": "scoop",
+      "package": "notepad4",
+      "bucket": "extras",
+      "selfupdate": "n",
+      "manager_candidate": "26.12r6496",
+      "app_upstream": "26.12r6496",
+      "benchmark": "26.12r6496",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://raw.githubusercontent.com/ScoopInstaller/Extras/master/bucket/notepad4.json"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://api.github.com/repos/zufuliu/notepad4/releases/latest"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "app_id": "mpvnet",
+      "os": "win",
+      "manager": "scoop",
+      "package": "mpv.net",
+      "bucket": "extras",
+      "selfupdate": "n",
+      "manager_candidate": "7.1.2.0",
+      "app_upstream": "7.1.2.0",
+      "benchmark": "7.1.2.0",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://raw.githubusercontent.com/ScoopInstaller/Extras/master/bucket/mpv.net.json"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://api.github.com/repos/mpvnet-player/mpv.net/releases/latest"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "app_id": "spotify",
+      "os": "win",
+      "manager": "scoop",
+      "package": "spotify",
+      "bucket": "extras",
+      "selfupdate": "n",
+      "manager_candidate": "1.3.14.3042.gfdd7fef95d9f",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://raw.githubusercontent.com/ScoopInstaller/Extras/master/bucket/spotify.json"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "letos",
+      "os": "win",
+      "manager": "scoop",
+      "package": "letos",
+      "bucket": "extras",
+      "selfupdate": "n",
+      "manager_candidate": "4.0.4",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://raw.githubusercontent.com/ScoopInstaller/Extras/master/bucket/letos.json"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "beekeeper-studio",
+      "os": "win",
+      "manager": "scoop",
+      "package": "beekeeper-studio",
+      "bucket": "extras",
+      "selfupdate": "n",
+      "manager_candidate": "6.3.7",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://raw.githubusercontent.com/ScoopInstaller/Extras/master/bucket/beekeeper-studio.json"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "argus",
+      "os": "win",
+      "manager": "winget",
+      "package": "Ray-lea.Argus",
+      "bucket": "",
+      "selfupdate": "y",
+      "manager_candidate": "0.9.2",
+      "app_upstream": "0.9.2",
+      "benchmark": "0.9.2",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://github.com/microsoft/winget-pkgs"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://api.github.com/repos/Ray-lea/Argus/releases/latest"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "app_id": "gitcomet",
+      "os": "win",
+      "manager": "winget",
+      "package": "AutoExplore.GitComet",
+      "bucket": "",
+      "selfupdate": "n",
+      "manager_candidate": "0.3.6",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://github.com/microsoft/winget-pkgs"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "betterbird",
+      "os": "win",
+      "manager": "winget",
+      "package": "Betterbird.Betterbird",
+      "bucket": "",
+      "selfupdate": "n",
+      "manager_candidate": "153.9.0",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://github.com/microsoft/winget-pkgs"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "geekuninstaller",
+      "os": "win",
+      "manager": "scoop",
+      "package": "geekuninstaller",
+      "bucket": "extras",
+      "selfupdate": "n",
+      "manager_candidate": "1.6.1.201",
+      "app_upstream": "",
+      "benchmark": "",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://raw.githubusercontent.com/ScoopInstaller/Extras/master/bucket/geekuninstaller.json"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "no-source",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+    },
+    {
+      "app_id": "smooth",
+      "os": "win",
+      "manager": "scoop",
+      "package": "smooth",
+      "bucket": "custom",
+      "selfupdate": "y",
+      "manager_candidate": "0.6.0",
+      "app_upstream": "0.6.0",
+      "benchmark": "0.6.0",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://raw.githubusercontent.com/MarkqjlQ/scoop-custom/main/bucket/smooth.json"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://api.github.com/repos/fursonek/smooth/releases/latest"
+        }
+      ],
+      "checked_at": "2026-12-27T08:35:43Z",
+      "status": "ok",
+      "note": ""
+    }
+  ]
+}
