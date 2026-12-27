@@ -1,4 +1,5 @@
 name: Probe software versions
+# Hourly version probe: builds probe/win.json and probe/macos.json and publishes them to the probe branch.
 
 on:
   schedule:
