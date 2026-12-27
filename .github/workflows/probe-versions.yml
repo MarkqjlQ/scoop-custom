@@ -59,7 +59,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           $apps = Join-Path $env:RUNNER_TEMP 'apps.csv'
-          $out = Join-Path $env:RUNNER_TEMP ("probe-" + '${{ matrix.os }}' + '.json')
+          $out = Join-Path $env:RUNNER_TEMP ('${{ matrix.os }}' + '.json')
           ./tools/probe-versions.ps1 -AppsCsv $apps -Os '${{ matrix.os }}' -OutputPath $out
           if (-not (Test-Path -LiteralPath $out -PathType Leaf)) { throw 'probe JSON was not produced' }
 
@@ -67,7 +67,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: probe-${{ matrix.os }}
-          path: ${{ runner.temp }}/probe-${{ matrix.os }}.json
+          path: ${{ runner.temp }}/${{ matrix.os }}.json
           if-no-files-found: error
 
   publish:
@@ -94,7 +94,7 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          files=(artifacts/probe-*.json)
+          files=(artifacts/*.json)
           if [ ${#files[@]} -eq 0 ]; then
             echo "No probe artifacts produced; nothing to publish"
             exit 0
@@ -110,10 +110,11 @@ jobs:
             rm -rf .github tools bucket README.md || true
           fi
           mkdir -p probe
+          rm -f probe/probe-win.json probe/probe-macos.json
           for f in "${files[@]}"; do
             cp "$f" "probe/$(basename "$f")"
           done
-          git add probe
+          git add -A probe
           if git diff --cached --quiet; then
             echo "No probe changes"
             exit 0
