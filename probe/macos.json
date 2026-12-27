@@ -1,7 +1,7 @@
 {
   "schema_version": "v1",
   "os": "macos",
-  "generated_at": "2026-12-27T09:02:31Z",
+  "generated_at": "2026-12-27T20:34:53Z",
   "targets_fingerprint": "de1819b5de35235748aad29d11a0fca2a6793082e6c4d7a9ce878357b4195116",
   "entries": [
     {
@@ -20,7 +20,7 @@
           "url": "https://formulae.brew.sh/api/cask/visual-studio-code.json"
         }
       ],
-      "checked_at": "2026-12-27T09:02:31Z",
+      "checked_at": "2026-12-27T20:34:53Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -40,7 +40,7 @@
           "url": "https://formulae.brew.sh/api/cask/obsidian.json"
         }
       ],
-      "checked_at": "2026-12-27T09:02:31Z",
+      "checked_at": "2026-12-27T20:34:53Z",
       "status": "ok",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -60,7 +60,7 @@
           "url": "https://formulae.brew.sh/api/cask/opencode-desktop.json"
         }
       ],
-      "checked_at": "2026-12-27T09:02:31Z",
+      "checked_at": "2026-12-27T20:34:53Z",
       "status": "ok",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -80,7 +80,7 @@
           "url": "https://formulae.brew.sh/api/formula/opencode.json"
         }
       ],
-      "checked_at": "2026-12-27T09:02:31Z",
+      "checked_at": "2026-12-27T20:34:53Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -100,7 +100,7 @@
           "url": "https://formulae.brew.sh/api/cask/zspace.json"
         }
       ],
-      "checked_at": "2026-12-27T09:02:31Z",
+      "checked_at": "2026-12-27T20:34:53Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -115,7 +115,7 @@
       "app_upstream": "",
       "benchmark": "",
       "sources": [],
-      "checked_at": "2026-12-27T09:02:31Z",
+      "checked_at": "2026-12-27T20:34:53Z",
       "status": "error",
       "note": "manager error: manager probe failed: Response status code does not indicate success: 404 (Not Found).; app_upstream error: manager metadata unavailable for upstream lookup"
     },
@@ -135,7 +135,7 @@
           "url": "https://formulae.brew.sh/api/cask/maccy.json"
         }
       ],
-      "checked_at": "2026-12-27T09:02:31Z",
+      "checked_at": "2026-12-27T20:34:53Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -155,7 +155,7 @@
           "url": "https://formulae.brew.sh/api/formula/git.json"
         }
       ],
-      "checked_at": "2026-12-27T09:02:31Z",
+      "checked_at": "2026-12-27T20:34:53Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -175,7 +175,7 @@
           "url": "https://formulae.brew.sh/api/formula/python%403.12.json"
         }
       ],
-      "checked_at": "2026-12-27T09:02:31Z",
+      "checked_at": "2026-12-27T20:34:53Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -195,7 +195,7 @@
           "url": "https://formulae.brew.sh/api/cask/keepassxc.json"
         }
       ],
-      "checked_at": "2026-12-27T09:02:31Z",
+      "checked_at": "2026-12-27T20:34:53Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -215,7 +215,7 @@
           "url": "https://formulae.brew.sh/api/cask/coteditor.json"
         }
       ],
-      "checked_at": "2026-12-27T09:02:31Z",
+      "checked_at": "2026-12-27T20:34:53Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -235,7 +235,7 @@
           "url": "https://formulae.brew.sh/api/cask/raycast.json"
         }
       ],
-      "checked_at": "2026-12-27T09:02:31Z",
+      "checked_at": "2026-12-27T20:34:53Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -255,7 +255,7 @@
           "url": "https://formulae.brew.sh/api/cask/iina.json"
         }
       ],
-      "checked_at": "2026-12-27T09:02:31Z",
+      "checked_at": "2026-12-27T20:34:53Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -275,7 +275,7 @@
           "url": "https://formulae.brew.sh/api/cask/spotify.json"
         }
       ],
-      "checked_at": "2026-12-27T09:02:31Z",
+      "checked_at": "2026-12-27T20:34:53Z",
       "status": "ok",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -295,7 +295,7 @@
           "url": "https://formulae.brew.sh/api/cask/letos.json"
         }
       ],
-      "checked_at": "2026-12-27T09:02:31Z",
+      "checked_at": "2026-12-27T20:34:53Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -315,7 +315,7 @@
           "url": "https://formulae.brew.sh/api/cask/beekeeper-studio.json"
         }
       ],
-      "checked_at": "2026-12-27T09:02:31Z",
+      "checked_at": "2026-12-27T20:34:53Z",
       "status": "ok",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -335,7 +335,7 @@
           "url": "https://formulae.brew.sh/api/cask/gitcomet.json"
         }
       ],
-      "checked_at": "2026-12-27T09:02:31Z",
+      "checked_at": "2026-12-27T20:34:53Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     }
