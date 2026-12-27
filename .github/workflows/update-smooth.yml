@@ -1,0 +1,43 @@
+name: Update smooth manifest
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  attestations: read
+
+concurrency:
+  group: update-smooth
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout bucket repository
+        uses: actions/checkout@v7
+
+      - name: Check upstream and update manifest
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+        run: ./tools/update-smooth.ps1 -VerifyAttestation
+
+      - name: Commit manifest if changed
+        shell: pwsh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bucket/smooth.json
+          if (git diff --cached --quiet) {
+            Write-Host "No manifest changes"
+            exit 0
+          }
+          $version = (Get-Content bucket/smooth.json -Raw -Encoding utf8 | ConvertFrom-Json).version
+          git commit -m "smooth: update to $version"
+          git push

@@ -1,0 +1,22 @@
+{
+  "version": "0.6.0",
+  "description": "A bar, home panel, Start and window switcher for Windows 11",
+  "homepage": "https://github.com/fursonek/smooth",
+  "license": "GPL-3.0-only",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/fursonek/smooth/releases/download/v0.6.0/smooth.exe",
+      "hash": "bf679294d0c67624f6a3b18cb7696f0d0abe8dab573194613a09f0adfe42cfc8"
+    }
+  },
+  "shortcuts": [
+    [
+      "smooth.exe",
+      "Smooth"
+    ]
+  ],
+  "notes": "Replaces the Windows 11 taskbar, Start, Alt+Tab and quick settings. Run \"smooth.exe --try\" beside the taskbar first; \"smooth.exe --restore\" restores the taskbar. Data stays in %LOCALAPPDATA%\\Smooth. Updates are handled inside Smooth.",
+  "checkver": {
+    "github": "https://github.com/fursonek/smooth"
+  }
+}
