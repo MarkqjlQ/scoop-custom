@@ -1,7 +1,7 @@
 {
   "schema_version": "v1",
   "os": "win",
-  "generated_at": "2026-12-27T08:35:43Z",
+  "generated_at": "2026-12-27T08:45:42Z",
   "targets_fingerprint": "238276b9297ae098a6b8fb3b0e34b51f53f078dd5a5d696d69ba8d78bd2ffe08",
   "entries": [
     {
@@ -24,7 +24,7 @@
           "url": "https://api.github.com/repos/Koimsurai/Arke/releases/latest"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "ok",
       "note": ""
     },
@@ -48,7 +48,7 @@
           "url": "https://api.github.com/repos/Flow-Launcher/Flow.Launcher/releases/latest"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "ok",
       "note": ""
     },
@@ -68,7 +68,7 @@
           "url": "https://github.com/microsoft/winget-pkgs"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -88,7 +88,7 @@
           "url": "https://github.com/microsoft/winget-pkgs"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -108,7 +108,7 @@
           "url": "https://raw.githubusercontent.com/ScoopInstaller/Extras/master/bucket/obsidian.json"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "ok",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -128,7 +128,7 @@
           "url": "https://github.com/microsoft/winget-pkgs"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "ok",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -148,7 +148,7 @@
           "url": "https://raw.githubusercontent.com/ScoopInstaller/Main/master/bucket/opencode.json"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -168,7 +168,7 @@
           "url": "https://community.chocolatey.org/api/v2/FindPackagesById()?id='tinymediamanager'"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -192,7 +192,7 @@
           "url": "https://api.github.com/repos/concord-net/FlClash/releases/latest"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "ok",
       "note": ""
     },
@@ -216,7 +216,7 @@
           "url": "https://api.github.com/repos/sumatrapdfreader/sumatrapdf/releases/latest"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "ok",
       "note": ""
     },
@@ -236,7 +236,7 @@
           "url": "https://github.com/microsoft/winget-pkgs"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "no-source",
       "note": "app_upstream no-source: homepage metadata missing"
     },
@@ -256,7 +256,7 @@
           "url": "https://raw.githubusercontent.com/ScoopInstaller/Main/master/bucket/7zip.json"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -276,7 +276,7 @@
           "url": "https://raw.githubusercontent.com/MarkqjlQ/scoop-custom/main/bucket/zspace.json"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -296,7 +296,7 @@
           "url": "https://raw.githubusercontent.com/ScoopInstaller/Main/master/bucket/git.json"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -316,7 +316,7 @@
           "url": "https://github.com/microsoft/winget-pkgs"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -336,7 +336,7 @@
           "url": "https://github.com/microsoft/winget-pkgs"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -356,7 +356,7 @@
           "url": "https://github.com/microsoft/winget-pkgs"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "ok",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -380,7 +380,7 @@
           "url": "https://api.github.com/repos/zufuliu/notepad4/releases/latest"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "ok",
       "note": ""
     },
@@ -404,7 +404,7 @@
           "url": "https://api.github.com/repos/mpvnet-player/mpv.net/releases/latest"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "ok",
       "note": ""
     },
@@ -424,7 +424,7 @@
           "url": "https://raw.githubusercontent.com/ScoopInstaller/Extras/master/bucket/spotify.json"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -444,7 +444,7 @@
           "url": "https://raw.githubusercontent.com/ScoopInstaller/Extras/master/bucket/letos.json"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -464,7 +464,7 @@
           "url": "https://raw.githubusercontent.com/ScoopInstaller/Extras/master/bucket/beekeeper-studio.json"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -488,7 +488,7 @@
           "url": "https://api.github.com/repos/Ray-lea/Argus/releases/latest"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "ok",
       "note": ""
     },
@@ -508,7 +508,7 @@
           "url": "https://github.com/microsoft/winget-pkgs"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -528,7 +528,7 @@
           "url": "https://github.com/microsoft/winget-pkgs"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -548,7 +548,7 @@
           "url": "https://raw.githubusercontent.com/ScoopInstaller/Extras/master/bucket/geekuninstaller.json"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -572,7 +572,7 @@
           "url": "https://api.github.com/repos/fursonek/smooth/releases/latest"
         }
       ],
-      "checked_at": "2026-12-27T08:35:43Z",
+      "checked_at": "2026-12-27T08:45:42Z",
       "status": "ok",
       "note": ""
     }
