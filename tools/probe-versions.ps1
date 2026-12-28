@@ -36,6 +36,7 @@ $BucketSources = @{
     'extras' = @{ Owner = 'ScoopInstaller'; Repo = 'Extras'; Branches = @('master', 'main') }
     'arke'   = @{ Owner = 'Koimsurai'; Repo = 'scoop-bucket'; Branches = @('master', 'main') }
     'custom' = @{ Owner = 'MarkqjlQ'; Repo = 'scoop-custom'; Branches = @('main', 'master') }
+    'extras-plus' = @{ Owner = 'Scoopforge'; Repo = 'Extras-Plus'; Branches = @('master', 'main') }
 }
 
 # Official stable-channel resolvers for apps whose homepage is not a GitHub repository.
