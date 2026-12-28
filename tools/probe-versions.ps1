@@ -59,7 +59,7 @@ $UpstreamResolvers = @{
     'git'               = @{ Kind = 'github'; Repo = 'git-for-windows/git'; VersionRegex = '^v?(\d+)\.(\d+)\.(\d+)\.windows\.(\d+)$'; Replacement = '$1.$2.$3.$4'; Note = 'app_upstream via official Git for Windows GitHub releases' }
     'gitcomet'          = @{ Kind = 'github'; Repo = 'Auto-Explore/GitComet'; Note = 'app_upstream via official GitComet GitHub releases' }
     'betterbird'        = @{ Kind = 'text'; Url = 'https://www.betterbird.eu/downloads/'; Regex = 'Current version:\s*Betterbird\s+([0-9][0-9.]*)'; Note = 'app_upstream via official Betterbird downloads page' }
-    'spotify'           = @{ Kind = 'no-source'; Note = 'no public stable version on official spotify.com pages (tried https://www.spotify.com/us/download/windows/ and https://www.spotify.com/), official installer https://download.scdn.co/SpotifyFullSetupX64.exe exposes version only in large binary metadata' }
+    'spotify'           = @{ Kind = 'manager-only'; Os = 'win'; Note = 'manager-only exception: no verifiable official upstream; Scoop extras manifest is the authoritative source'; OtherOsNote = 'no public stable version on official spotify.com pages (tried https://www.spotify.com/us/download/windows/ and https://www.spotify.com/), official installer https://download.scdn.co/SpotifyFullSetupX64.exe exposes version only in large binary metadata' }
 }
 
 function Get-UtcNowIso {
@@ -599,6 +599,12 @@ function Get-AppUpstream {
         if ($UpstreamResolvers.ContainsKey($appId)) { $resolver = $UpstreamResolvers[$appId] }
         elseif ($UpstreamResolvers.ContainsKey($package)) { $resolver = $UpstreamResolvers[$package] }
         if ($null -ne $resolver) {
+            if ([string]$resolver.Kind -eq 'manager-only') {
+                if ($appId -eq 'spotify' -and $TargetOs -eq 'win') {
+                    return [pscustomobject]@{ ok = $true; kind = 'manager-only'; version = ''; sources = @(); note = [string]$resolver.Note }
+                }
+                return New-Failure 'no-source' ([string]$resolver.OtherOsNote)
+            }
             return Invoke-UpstreamResolver -Resolver $resolver
         }
         $homepage = [string]$ManagerResult.homepage
@@ -645,6 +651,7 @@ try {
         $appUpstream = ''
         $benchmark = ''
         $status = 'ok'
+        $managerOnly = $false
         $notes = New-Object System.Collections.ArrayList
         $sources = New-Object System.Collections.ArrayList
 
@@ -656,7 +663,11 @@ try {
             [void]$notes.Add("manager $($mgr.kind): $($mgr.note)")
         }
         if ($up.ok) {
-            $appUpstream = $up.version
+            if ([string]$up.kind -eq 'manager-only') {
+                if ($mgr.ok -and [string]$row.app_id -eq 'spotify' -and $Os -eq 'win') { $managerOnly = $true }
+            } else {
+                $appUpstream = $up.version
+            }
             foreach ($s in @($up.sources)) { [void]$sources.Add($s) }
             if (-not [string]::IsNullOrWhiteSpace([string]$up.note)) { [void]$notes.Add([string]$up.note) }
         } else {
@@ -681,21 +692,21 @@ try {
             }
         }
 
-        $entry = [ordered]@{
-            app_id           = [string]$row.app_id
-            os               = $Os
-            manager          = $manager
-            package          = [string]$row.package
-            bucket           = [string]$row.bucket
-            selfupdate       = $self
-            manager_candidate = $managerCandidate
-            app_upstream     = $appUpstream
-            benchmark        = $benchmark
-            sources          = [object[]]$sources.ToArray()
-            checked_at       = $now
-            status           = $status
-            note             = ConvertTo-SafeNote -Text ($notes -join '; ')
-        }
+        $entry = [ordered]@{}
+        $entry.app_id            = [string]$row.app_id
+        $entry.os                = $Os
+        $entry.manager           = $manager
+        $entry.package           = [string]$row.package
+        $entry.bucket            = [string]$row.bucket
+        $entry.selfupdate        = $self
+        $entry.manager_candidate = $managerCandidate
+        $entry.app_upstream      = $appUpstream
+        $entry.benchmark         = $benchmark
+        if ($managerOnly) { $entry.manager_only = $true }
+        $entry.sources           = [object[]]$sources.ToArray()
+        $entry.checked_at        = $now
+        $entry.status            = $status
+        $entry.note              = ConvertTo-SafeNote -Text ($notes -join '; ')
         [void]$entries.Add($entry)
     }
 
