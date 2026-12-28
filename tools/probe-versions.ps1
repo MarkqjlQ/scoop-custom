@@ -24,16 +24,42 @@ $ProgressPreference = 'SilentlyContinue'
 
 $AppsHeader = 'app_id,name,os,manager,package,bucket,scope,enabled,version,selfupdate,note'
 $UtcFormat = 'yyyy-MM-ddTHH:mm:ssZ'
+$RequestTimeoutSec = 20
 $script:Token = if ($env:GITHUB_TOKEN) { $env:GITHUB_TOKEN } elseif ($env:GH_TOKEN) { $env:GH_TOKEN } else { $null }
 $script:GhHeaders = @{ 'User-Agent' = 'scoop-custom-probe'; 'Accept' = 'application/vnd.github+json' }
 if ($script:Token) { $script:GhHeaders.Authorization = "Bearer $($script:Token)" }
 $script:PlainHeaders = @{ 'User-Agent' = 'scoop-custom-probe' }
+$script:HtmlHeaders = @{ 'User-Agent' = 'scoop-custom-probe'; 'Accept' = 'text/html,application/xhtml+xml' }
 
 $BucketSources = @{
     'main'   = @{ Owner = 'ScoopInstaller'; Repo = 'Main'; Branches = @('master', 'main') }
     'extras' = @{ Owner = 'ScoopInstaller'; Repo = 'Extras'; Branches = @('master', 'main') }
     'arke'   = @{ Owner = 'Koimsurai'; Repo = 'scoop-bucket'; Branches = @('master', 'main') }
     'custom' = @{ Owner = 'MarkqjlQ'; Repo = 'scoop-custom'; Branches = @('main', 'master') }
+}
+
+# Official stable-channel resolvers for apps whose homepage is not a GitHub repository.
+# Each entry only pins the official endpoint and extraction rule; versions are always fetched live.
+$UpstreamResolvers = @{
+    'opencode'          = @{ Kind = 'json'; Url = 'https://opencode.ai/update/api/latest/cli/opencode'; JsonPath = '$.version'; Note = 'app_upstream via official opencode update API' }
+    'opencode-desktop'  = @{ Kind = 'json'; Url = 'https://opencode.ai/update/api/latest/desktop/opencode'; JsonPath = '$.version'; Note = 'app_upstream via official opencode update API' }
+    'tinymediamanager'  = @{ Kind = 'text'; Url = 'https://release.tinymediamanager.org/download_v5.html'; Regex = 'tinyMediaManager-(\d+(?:\.\d+)+)-Setup\.exe'; Note = 'app_upstream via official tinyMediaManager release site' }
+    'zspace'            = @{ Kind = 'json'; Url = 'https://upgrade.zenithspace.net/upgrade_server/v2/check_upgrade?app_id=APP_ZSPACE_DESKTOP_WIN&app_version=V0.0.0&nas_id=&plat=app&channel=zspace&skip_app_sync_upgrade=1'; JsonPath = '$.data.app_version'; Note = 'app_upstream via official zspace check_upgrade API' }
+    'geekuninstaller'   = @{ Kind = 'text'; Url = 'https://geekuninstaller.com/download'; Regex = '<b>(\d+(?:\.\d+)+)'; Note = 'app_upstream via official geekuninstaller download page' }
+    'obsidian'          = @{ Kind = 'github'; Repo = 'obsidianmd/obsidian-releases'; Note = 'app_upstream via official obsidian-releases repository' }
+    'letos'             = @{ Kind = 'github'; Repo = 'pawelsalawa/letos'; Note = 'app_upstream via official letos GitHub releases' }
+    'beekeeper-studio'  = @{ Kind = 'github'; Repo = 'beekeeper-studio/beekeeper-studio'; Note = 'app_upstream via official Beekeeper Studio GitHub releases' }
+    'everything'        = @{ Kind = 'text'; Url = 'https://www.voidtools.com/downloads/'; Regex = '<h2[^>]*>\s*Download Everything\s+(\d+(?:\.\d+)+)\s*</h2>'; Note = 'app_upstream via official voidtools downloads page' }
+    'vscode'            = @{ Kind = 'json'; Url = 'https://update.code.visualstudio.com/api/update/win32-x64/stable/latest'; JsonPath = '$.productVersion'; Note = 'app_upstream via official VS Code stable update API' }
+    'sumatrapdf'        = @{ Kind = 'github'; Repo = 'sumatrapdfreader/sumatrapdf'; VersionRegex = '^v?(\d+(?:\.\d+)*)'; Note = 'app_upstream via official SumatraPDF GitHub releases' }
+    'pdfgear'           = @{ Kind = 'text'; Url = 'https://www.pdfgear.com/download/'; Regex = 'pdfgear_setup_v(\d+(?:\.\d+)+)\.exe'; Note = 'app_upstream via official PDFgear download page' }
+    'python312'         = @{ Kind = 'text'; Url = 'https://www.python.org/ftp/python/'; Regex = 'href="(3\.12\.\d+)/"'; PickMax = $true; Note = 'app_upstream via official python.org FTP releases' }
+    'keepassxc'         = @{ Kind = 'github'; Repo = 'keepassxreboot/keepassxc'; Note = 'app_upstream via official KeePassXC GitHub releases' }
+    'steam'             = @{ Kind = 'text'; Url = 'https://media.steampowered.com/client/steam_client_win64'; Regex = '"version"\s+"(\d+)"'; Note = 'app_upstream via official Steam client update manifest' }
+    'git'               = @{ Kind = 'github'; Repo = 'git-for-windows/git'; VersionRegex = '^v?(\d+)\.(\d+)\.(\d+)\.windows\.(\d+)$'; Replacement = '$1.$2.$3.$4'; Note = 'app_upstream via official Git for Windows GitHub releases' }
+    'gitcomet'          = @{ Kind = 'github'; Repo = 'Auto-Explore/GitComet'; Note = 'app_upstream via official GitComet GitHub releases' }
+    'betterbird'        = @{ Kind = 'text'; Url = 'https://www.betterbird.eu/downloads/'; Regex = 'Current version:\s*Betterbird\s+([0-9][0-9.]*)'; Note = 'app_upstream via official Betterbird downloads page' }
+    'spotify'           = @{ Kind = 'no-source'; Note = 'no public stable version on official spotify.com pages (tried https://www.spotify.com/us/download/windows/ and https://www.spotify.com/), official installer https://download.scdn.co/SpotifyFullSetupX64.exe exposes version only in large binary metadata' }
 }
 
 function Get-UtcNowIso {
@@ -92,16 +118,17 @@ function Get-TargetsFingerprint {
 }
 
 function Get-Text {
-    param([string]$Url, [hashtable]$Headers, [int]$TimeoutSec = 30)
+    param([string]$Url, [hashtable]$Headers, [int]$TimeoutSec = $RequestTimeoutSec)
     $params = @{ Uri = $Url; TimeoutSec = $TimeoutSec; Headers = $Headers; ErrorAction = 'Stop' }
     if ($PSVersionTable.PSVersion.Major -lt 6) { $params.UseBasicParsing = $true }
     $resp = Invoke-WebRequest @params
     if ($null -eq $resp.Content) { throw 'empty response' }
+    if ($resp.Content -is [byte[]]) { return [Text.Encoding]::UTF8.GetString($resp.Content) }
     return [string]$resp.Content
 }
 
 function Get-Json {
-    param([string]$Url, [hashtable]$Headers, [int]$TimeoutSec = 30)
+    param([string]$Url, [hashtable]$Headers, [int]$TimeoutSec = $RequestTimeoutSec)
     $text = Get-Text -Url $Url -Headers $Headers -TimeoutSec $TimeoutSec
     return ($text | ConvertFrom-Json -ErrorAction Stop)
 }
@@ -153,8 +180,217 @@ function Get-NewerVersion {
     return $B
 }
 
+function ConvertTo-NormalizedVersion {
+    param([string]$Value, [string]$VersionRegex = '', [string]$Replacement = '')
+    $v = ([string]$Value).Trim()
+    if ([string]::IsNullOrWhiteSpace($v)) { return '' }
+    if (-not [string]::IsNullOrWhiteSpace($VersionRegex)) {
+        $m = [regex]::Match($v, $VersionRegex)
+        if (-not $m.Success) { return '' }
+        if (-not [string]::IsNullOrWhiteSpace($Replacement)) {
+            return ([regex]::Replace($v, $VersionRegex, $Replacement)).Trim()
+        }
+        if ($m.Groups['version'].Success) { return $m.Groups['version'].Value.Trim() }
+        if ($m.Groups.Count -gt 1) { return $m.Groups[1].Value.Trim() }
+        return $m.Value.Trim()
+    }
+    return ($v -replace '^[vV]', '').Trim()
+}
+
+function Get-JsonPathValue {
+    param($Document, [string]$Path)
+    if ([string]::IsNullOrWhiteSpace($Path) -or -not $Path.StartsWith('$')) { return $null }
+    $current = $Document
+    $rest = $Path.Substring(1)
+    foreach ($segment in @($rest -split '\.' | Where-Object { $_ -ne '' })) {
+        if ($null -eq $current) { return $null }
+        if ($segment -match '^\d+$' -and ($current -is [System.Collections.IList])) {
+            $idx = [int]$segment
+            if ($idx -lt 0 -or $idx -ge $current.Count) { return $null }
+            $current = $current[$idx]
+            continue
+        }
+        $prop = $current.PSObject.Properties[$segment]
+        if ($null -eq $prop) { return $null }
+        $current = $prop.Value
+    }
+    return $current
+}
+
+function New-UpstreamOk {
+    param([string]$Version, [string]$SourceUrl, [string]$Note = '')
+    return [pscustomobject]@{
+        ok      = $true
+        kind    = 'ok'
+        version = ([string]$Version).Trim()
+        sources = @([ordered]@{ type = 'app_upstream'; url = $SourceUrl })
+        note    = $Note
+    }
+}
+
+function Resolve-GitHubLatest {
+    param([string]$RepoSpec, [string]$VersionRegex = '', [string]$Replacement = '', [string]$Note = '')
+    $parts = ([string]$RepoSpec).Trim().Trim('/') -split '/'
+    if ($parts.Count -lt 2) { throw "invalid github repo: $RepoSpec" }
+    $owner = $parts[0]
+    $repo = $parts[1] -replace '\.git$', ''
+    $url = "https://github.com/$owner/$repo/releases/latest"
+    $resp = Invoke-WebRequest -Uri $url -Headers $script:HtmlHeaders -TimeoutSec $RequestTimeoutSec -ErrorAction Stop
+    $finalUri = ''
+    try { $finalUri = [string]$resp.BaseResponse.RequestMessage.RequestUri.AbsoluteUri } catch { $finalUri = '' }
+    $m = [regex]::Match($finalUri, '/releases/tag/([^/?#]+)')
+    if (-not $m.Success) { throw "no stable release redirect for $owner/$repo" }
+    $tag = [uri]::UnescapeDataString($m.Groups[1].Value)
+    $ver = ConvertTo-NormalizedVersion -Value $tag -VersionRegex $VersionRegex -Replacement $Replacement
+    if ([string]::IsNullOrWhiteSpace($ver)) { throw "release tag did not match version rule for $owner/$repo" }
+    return New-UpstreamOk -Version $ver -SourceUrl $url -Note $Note
+}
+
+function Invoke-UpstreamResolver {
+    param($Resolver)
+    $kind = [string]$Resolver.Kind
+    if ($kind -eq 'no-source') {
+        return New-Failure 'no-source' ([string]$Resolver.Note)
+    }
+    if ($kind -eq 'github') {
+        return Resolve-GitHubLatest -RepoSpec ([string]$Resolver.Repo) -VersionRegex ([string]$Resolver.VersionRegex) -Replacement ([string]$Resolver.Replacement) -Note ([string]$Resolver.Note)
+    }
+    if ($kind -eq 'json') {
+        $url = [string]$Resolver.Url
+        $doc = Get-Json -Url $url -Headers $script:PlainHeaders
+        $raw = Get-JsonPathValue -Document $doc -Path ([string]$Resolver.JsonPath)
+        if ($null -eq $raw) { throw "jsonpath '$($Resolver.JsonPath)' not found" }
+        $ver = ConvertTo-NormalizedVersion -Value ([string]$raw) -VersionRegex ([string]$Resolver.VersionRegex) -Replacement ([string]$Resolver.Replacement)
+        if ([string]::IsNullOrWhiteSpace($ver)) { throw 'version field empty' }
+        return New-UpstreamOk -Version $ver -SourceUrl $url -Note ([string]$Resolver.Note)
+    }
+    if ($kind -eq 'text') {
+        $url = [string]$Resolver.Url
+        $text = Get-Text -Url $url -Headers $script:PlainHeaders
+        $rx = [string]$Resolver.Regex
+        $matchList = @([regex]::Matches($text, $rx))
+        if ($matchList.Count -lt 1) { throw 'version pattern not found' }
+        $candidates = New-Object System.Collections.ArrayList
+        foreach ($mm in $matchList) {
+            $cand = if ($mm.Groups.Count -gt 1) { $mm.Groups[1].Value } else { $mm.Value }
+            $cand = ConvertTo-NormalizedVersion -Value $cand -VersionRegex ([string]$Resolver.VersionRegex) -Replacement ([string]$Resolver.Replacement)
+            if (-not [string]::IsNullOrWhiteSpace($cand)) { [void]$candidates.Add($cand) }
+        }
+        if ($candidates.Count -lt 1) { throw 'version pattern produced no value' }
+        $ver = [string]$candidates[0]
+        if ($Resolver.PickMax) {
+            foreach ($cand in $candidates) {
+                if ((Compare-Versions -A ([string]$cand) -B $ver) -gt 0) { $ver = [string]$cand }
+            }
+        }
+        return New-UpstreamOk -Version $ver -SourceUrl $url -Note ([string]$Resolver.Note)
+    }
+    throw "unknown upstream resolver kind: $kind"
+}
+
+function Get-CheckverGitHubRepo {
+    param([string]$Value)
+    if ([string]::IsNullOrWhiteSpace($Value)) { return '' }
+    if ($Value -match 'api\.github\.com/repos/([^/\s]+)/([^/\s#?]+)') {
+        return (($Matches[1] + '/' + $Matches[2]) -replace '\.git$', '')
+    }
+    if ($Value -match 'github\.com[/:]([^/\s]+)/([^/\s#?]+)') {
+        return (($Matches[1] + '/' + $Matches[2]) -replace '\.git$', '')
+    }
+    return ''
+}
+
+function Resolve-ScoopCheckver {
+    param($Manifest)
+    if ($null -eq $Manifest) { return $null }
+    $cvProp = $Manifest.PSObject.Properties['checkver']
+    if ($null -eq $cvProp -or $null -eq $cvProp.Value) { return $null }
+    $cv = $cvProp.Value
+    $ghValue = ''
+    if ($cv -is [string]) {
+        if ($cv -match 'github\.com') { $ghValue = $cv }
+    } else {
+        $ghProp = $cv.PSObject.Properties['github']
+        if ($null -ne $ghProp) {
+            if ($ghProp.Value -is [string]) { $ghValue = [string]$ghProp.Value }
+        }
+    }
+    if (-not [string]::IsNullOrWhiteSpace($ghValue)) {
+        $repo = Get-CheckverGitHubRepo -Value $ghValue
+        if (-not [string]::IsNullOrWhiteSpace($repo)) {
+            $tagRegex = ''
+            if ($cv -isnot [string] -and $null -ne $cv.PSObject.Properties['regex']) { $tagRegex = [string]$cv.regex }
+            $result = Resolve-GitHubLatest -RepoSpec $repo -VersionRegex $tagRegex -Note 'app_upstream via scoop manifest checkver (GitHub)'
+            return $result
+        }
+    }
+    if ($cv -isnot [string] -and $null -ne $cv.PSObject.Properties['url']) {
+        $url = [string]$cv.url
+        if ([string]::IsNullOrWhiteSpace($url)) { return $null }
+        $text = Get-Text -Url $url -Headers $script:PlainHeaders
+        $jsonPath = if ($null -ne $cv.PSObject.Properties['jsonpath']) { [string]$cv.jsonpath } else { '' }
+        $regex = if ($null -ne $cv.PSObject.Properties['regex']) { [string]$cv.regex } else { '' }
+        if (-not [string]::IsNullOrWhiteSpace($jsonPath)) {
+            $doc = $text | ConvertFrom-Json -ErrorAction Stop
+            $raw = Get-JsonPathValue -Document $doc -Path $jsonPath
+            if ($null -eq $raw) { throw "checkver jsonpath '$jsonPath' not found" }
+            $ver = ConvertTo-NormalizedVersion -Value ([string]$raw) -VersionRegex $regex
+            if ([string]::IsNullOrWhiteSpace($ver)) { throw 'checkver value did not match version rule' }
+            return New-UpstreamOk -Version $ver -SourceUrl $url -Note 'app_upstream via scoop manifest checkver (url/jsonpath)'
+        }
+        if (-not [string]::IsNullOrWhiteSpace($regex)) {
+            $m = [regex]::Match($text, $regex)
+            if (-not $m.Success) { throw 'checkver regex did not match' }
+            $raw = if ($m.Groups['version'].Success) { $m.Groups['version'].Value } elseif ($m.Groups.Count -gt 1) { $m.Groups[1].Value } else { $m.Value }
+            $ver = ([string]$raw).Trim() -replace '^[vV]', ''
+            if ([string]::IsNullOrWhiteSpace($ver)) { throw 'checkver regex produced empty version' }
+            return New-UpstreamOk -Version $ver -SourceUrl $url -Note 'app_upstream via scoop manifest checkver (url/regex)'
+        }
+    }
+    return $null
+}
+
+function Resolve-ScoopAutoupdate {
+    param($Manifest)
+    if ($null -eq $Manifest) { return $null }
+    $auProp = $Manifest.PSObject.Properties['autoupdate']
+    if ($null -eq $auProp -or $null -eq $auProp.Value) { return $null }
+    $auText = ($auProp.Value | ConvertTo-Json -Depth 10 -Compress)
+    $m = [regex]::Match($auText, 'https://github\.com/([^/\\\s]+)/([^/\\\s]+)/releases/download/')
+    if (-not $m.Success) { return $null }
+    $repo = $m.Groups[1].Value + '/' + ($m.Groups[2].Value -replace '\.git$', '')
+    return Resolve-GitHubLatest -RepoSpec $repo -Note 'app_upstream via scoop manifest autoupdate (GitHub)'
+}
+
+function Invoke-ProcessWithTimeout {
+    param([string]$FilePath, [string]$Arguments, [int]$TimeoutMs = 30000)
+    $psi = [Diagnostics.ProcessStartInfo]::new()
+    $psi.FileName = $FilePath
+    $psi.Arguments = $Arguments
+    $psi.RedirectStandardOutput = $true
+    $psi.RedirectStandardError = $true
+    $psi.RedirectStandardInput = $true
+    $psi.UseShellExecute = $false
+    $psi.CreateNoWindow = $true
+    $proc = [Diagnostics.Process]::Start($psi)
+    if ($null -eq $proc) { throw 'process start failed' }
+    try {
+        try { $proc.StandardInput.Close() } catch { }
+        $outTask = $proc.StandardOutput.ReadToEndAsync()
+        $errTask = $proc.StandardError.ReadToEndAsync()
+        if (-not $proc.WaitForExit($TimeoutMs)) {
+            try { $proc.Kill($true) } catch { try { $proc.Kill() } catch { } }
+            return [pscustomobject]@{ TimedOut = $true; ExitCode = -1; Output = ''; Error = 'timeout' }
+        }
+        $proc.WaitForExit()
+        return [pscustomobject]@{ TimedOut = $false; ExitCode = $proc.ExitCode; Output = $outTask.Result; Error = $errTask.Result }
+    } finally {
+        try { $proc.Dispose() } catch { }
+    }
+}
+
 function New-ManagerResult {
-    param([string]$Version, [string]$Homepage, [string]$SourceUrl, [string]$Note = '')
+    param([string]$Version, [string]$Homepage, [string]$SourceUrl, [string]$Note = '', $Manifest = $null)
     return [pscustomobject]@{
         ok       = $true
         kind     = 'ok'
@@ -162,12 +398,76 @@ function New-ManagerResult {
         homepage = ([string]$Homepage).Trim()
         sources  = @([ordered]@{ type = 'manager'; url = $SourceUrl })
         note     = $Note
+        manifest = $Manifest
     }
 }
 
 function New-Failure {
     param([string]$Kind, [string]$Note)
-    return [pscustomobject]@{ ok = $false; kind = $Kind; version = ''; homepage = ''; sources = @(); note = $Note }
+    return [pscustomobject]@{ ok = $false; kind = $Kind; version = ''; homepage = ''; sources = @(); note = $Note; manifest = $null }
+}
+
+function Get-YamlScalar {
+    param([string]$Text, [string]$Name)
+    $m = [regex]::Match($Text, "(?m)^$([regex]::Escape($Name)):\s*(.+?)\s*$")
+    if (-not $m.Success) { return '' }
+    $v = $m.Groups[1].Value.Trim()
+    if (($v.StartsWith('"') -and $v.EndsWith('"')) -or ($v.StartsWith("'") -and $v.EndsWith("'"))) {
+        if ($v.Length -ge 2) { $v = $v.Substring(1, $v.Length - 2) }
+    }
+    return $v.Trim()
+}
+
+function Get-WingetPkgsManifest {
+    param([string]$PackageId)
+    $segments = @([string]$PackageId -split '\.' | Where-Object { $_ -ne '' })
+    if ($segments.Count -lt 2) { throw 'invalid winget package id' }
+    $first = $segments[0].Substring(0, 1).ToLowerInvariant()
+    $relPath = (@($first) + $segments) -join '/'
+    $apiUrl = "https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/$relPath"
+    $entries = @(Get-Json -Url $apiUrl -Headers $script:GhHeaders)
+    $bestVer = ''
+    foreach ($entry in $entries) {
+        if ($null -eq $entry) { continue }
+        if ($null -ne $entry.PSObject.Properties['type'] -and [string]$entry.type -ne 'dir') { continue }
+        $name = [string]$entry.name
+        if ($name -notmatch '^\d') { continue }
+        if ($name -match '(?i)(alpha|beta|preview|rc\d*|canary|insiders|nightly)') { continue }
+        if ([string]::IsNullOrWhiteSpace($bestVer) -or (Compare-Versions -A $name -B $bestVer) -gt 0) { $bestVer = $name }
+    }
+    if ([string]::IsNullOrWhiteSpace($bestVer)) { throw "no stable winget version manifest for $PackageId" }
+    $versionYamlUrl = "https://raw.githubusercontent.com/microsoft/winget-pkgs/master/manifests/$relPath/$bestVer/$PackageId.yaml"
+    $versionYaml = Get-Text -Url $versionYamlUrl -Headers $script:PlainHeaders
+    $ver = Get-YamlScalar -Text $versionYaml -Name 'PackageVersion'
+    if ([string]::IsNullOrWhiteSpace($ver)) { $ver = $bestVer }
+    $locale = Get-YamlScalar -Text $versionYaml -Name 'DefaultLocale'
+    if ([string]::IsNullOrWhiteSpace($locale)) { $locale = 'en-US' }
+    $homepage = ''
+    foreach ($loc in @($locale, 'en-US') | Select-Object -Unique) {
+        $localeUrl = "https://raw.githubusercontent.com/microsoft/winget-pkgs/master/manifests/$relPath/$bestVer/$PackageId.locale.$loc.yaml"
+        try {
+            $localeYaml = Get-Text -Url $localeUrl -Headers $script:PlainHeaders
+        } catch {
+            continue
+        }
+        $homepage = Get-YamlScalar -Text $localeYaml -Name 'Homepage'
+        if ([string]::IsNullOrWhiteSpace($homepage)) { $homepage = Get-YamlScalar -Text $localeYaml -Name 'PackageUrl' }
+        if (-not [string]::IsNullOrWhiteSpace($homepage)) { break }
+    }
+    return New-ManagerResult -Version $ver -Homepage $homepage -SourceUrl $versionYamlUrl
+}
+
+function Get-WingetVersion {
+    param([string]$WingetPath)
+    try {
+        $r = Invoke-ProcessWithTimeout -FilePath $WingetPath -Arguments '--version' -TimeoutMs 10000
+        if ($r.TimedOut -or $r.ExitCode -ne 0) { return $null }
+        $m = [regex]::Match(([string]$r.Output), 'v?(\d+\.\d+(?:\.\d+)?)')
+        if (-not $m.Success) { return $null }
+        return [version]::Parse($m.Groups[1].Value)
+    } catch {
+        return $null
+    }
 }
 
 function Get-ManagerCandidate {
@@ -191,7 +491,7 @@ function Get-ManagerCandidate {
                         if ([string]::IsNullOrWhiteSpace($ver)) { throw 'manifest version missing' }
                         $homepage = ''
                         if ($null -ne $manifest.PSObject.Properties['homepage']) { $homepage = [string]$manifest.homepage }
-                        return New-ManagerResult -Version $ver -Homepage $homepage -SourceUrl $url
+                        return New-ManagerResult -Version $ver -Homepage $homepage -SourceUrl $url -Manifest $manifest
                     } catch {
                         $lastErr = $_.Exception.Message
                     }
@@ -201,15 +501,26 @@ function Get-ManagerCandidate {
             'winget' {
                 if ($TargetOs -ne 'win') { return New-Failure 'no-source' 'winget is Windows only' }
                 $cmd = Get-Command winget -ErrorAction SilentlyContinue
-                if (-not $cmd) { return New-Failure 'no-source' 'winget command unavailable' }
-                $raw = & winget show --id $package --exact --source winget --accept-source-agreements --disable-interactivity --output-locale en-US 2>&1 | Out-String
-                $code = $LASTEXITCODE
-                if ($code -ne 0) { return New-Failure 'error' ("winget show failed with exit code $code") }
-                $vm = [regex]::Match($raw, '(?m)^Version:\s*(\S+)\s*$')
-                if (-not $vm.Success) { return New-Failure 'error' 'winget show output has no Version field' }
-                $hm = [regex]::Match($raw, '(?m)^Homepage:\s*(\S+)\s*$')
-                $homepage = if ($hm.Success) { $hm.Groups[1].Value } else { '' }
-                return New-ManagerResult -Version $vm.Groups[1].Value -Homepage $homepage -SourceUrl 'https://github.com/microsoft/winget-pkgs'
+                if ($cmd) {
+                    $wingetVersion = Get-WingetVersion -WingetPath $cmd.Source
+                    $argList = @('show', '--id', $package, '--exact', '--source', 'winget', '--accept-source-agreements')
+                    # Older Windows runner images ship winget < 1.6/1.30; passing unsupported flags fails with 0x8A150002.
+                    if ($null -eq $wingetVersion -or $wingetVersion -ge [version]'1.6') { $argList += '--disable-interactivity' }
+                    if ($null -ne $wingetVersion -and $wingetVersion -ge [version]'1.30') { $argList += @('--output-locale', 'en-US') }
+                    $argsText = ($argList | ForEach-Object { if ([string]$_ -match '\s') { '"' + [string]$_ + '"' } else { [string]$_ } }) -join ' '
+                    $run = Invoke-ProcessWithTimeout -FilePath $cmd.Source -Arguments $argsText -TimeoutMs 30000
+                    if (-not $run.TimedOut -and $run.ExitCode -eq 0) {
+                        $raw = ([string]$run.Output + "`n" + [string]$run.Error)
+                        $vm = [regex]::Match($raw, '(?m)^Version:\s*(\S+)\s*$')
+                        if ($vm.Success) {
+                            $hm = [regex]::Match($raw, '(?m)^Homepage:\s*(\S+)\s*$')
+                            $homepage = if ($hm.Success) { $hm.Groups[1].Value } else { '' }
+                            return New-ManagerResult -Version $vm.Groups[1].Value -Homepage $homepage -SourceUrl 'https://github.com/microsoft/winget-pkgs'
+                        }
+                    }
+                }
+                # Official microsoft/winget-pkgs fallback when the runner's winget CLI is unavailable or too old.
+                return (Get-WingetPkgsManifest -PackageId $package)
             }
             'choco' {
                 $escaped = [uri]::EscapeDataString($package).Replace("'", "''")
@@ -269,10 +580,13 @@ function Get-ManagerCandidate {
 }
 
 function Get-AppUpstream {
-    param([string]$Manager, $ManagerResult, [string]$TargetOs, [string]$CheckedAt)
+    param($Row, $ManagerResult, [string]$TargetOs, [string]$CheckedAt)
+    $manager = [string]$Row.manager
+    $appId = [string]$Row.app_id
+    $package = [string]$Row.package
     try {
         if (-not $ManagerResult.ok) { return New-Failure $ManagerResult.kind 'manager metadata unavailable for upstream lookup' }
-        if ($Manager -eq 'mas') {
+        if ($manager -eq 'mas') {
             return [pscustomobject]@{
                 ok      = $true
                 kind    = 'ok'
@@ -281,25 +595,28 @@ function Get-AppUpstream {
                 note    = 'same source as App Store lookup'
             }
         }
-        $homepage = [string]$ManagerResult.homepage
-        if ([string]::IsNullOrWhiteSpace($homepage)) { return New-Failure 'no-source' 'homepage metadata missing' }
-        $gm = [regex]::Match($homepage, '^https?://(?:www\.)?github\.com/([^/\s]+)/([^/\s#?]+)')
-        if (-not $gm.Success) { return New-Failure 'no-source' 'no verifiable upstream resolver for homepage' }
-        $owner = $gm.Groups[1].Value
-        $repo = $gm.Groups[2].Value -replace '\.git$', ''
-        $api = "https://api.github.com/repos/$owner/$repo/releases/latest"
-        $doc = Get-Json -Url $api -Headers $script:GhHeaders
-        if ($null -ne $doc.PSObject.Properties['draft'] -and $doc.draft) { return New-Failure 'no-source' 'upstream latest is draft' }
-        if ($null -ne $doc.PSObject.Properties['prerelease'] -and $doc.prerelease) { return New-Failure 'no-source' 'upstream latest is prerelease' }
-        $tag = ([string]$doc.tag_name).Trim() -replace '^[vV]', ''
-        if ([string]::IsNullOrWhiteSpace($tag)) { return New-Failure 'error' 'upstream release tag missing' }
-        return [pscustomobject]@{
-            ok      = $true
-            kind    = 'ok'
-            version = $tag
-            sources = @([ordered]@{ type = 'app_upstream'; url = $api })
-            note    = ''
+        $resolver = $null
+        if ($UpstreamResolvers.ContainsKey($appId)) { $resolver = $UpstreamResolvers[$appId] }
+        elseif ($UpstreamResolvers.ContainsKey($package)) { $resolver = $UpstreamResolvers[$package] }
+        if ($null -ne $resolver) {
+            return Invoke-UpstreamResolver -Resolver $resolver
         }
+        $homepage = [string]$ManagerResult.homepage
+        if (-not [string]::IsNullOrWhiteSpace($homepage)) {
+            $gm = [regex]::Match($homepage, '^https?://(?:www\.)?github\.com/([^/\s]+)/([^/\s#?]+)')
+            if ($gm.Success) {
+                $repo = $gm.Groups[1].Value + '/' + ($gm.Groups[2].Value -replace '\.git$', '')
+                return Resolve-GitHubLatest -RepoSpec $repo
+            }
+        }
+        if ($manager -eq 'scoop' -and $null -ne $ManagerResult.manifest) {
+            $cvResult = Resolve-ScoopCheckver -Manifest $ManagerResult.manifest
+            if ($null -ne $cvResult -and $cvResult.ok) { return $cvResult }
+            $auResult = Resolve-ScoopAutoupdate -Manifest $ManagerResult.manifest
+            if ($null -ne $auResult -and $auResult.ok) { return $auResult }
+        }
+        if ([string]::IsNullOrWhiteSpace($homepage)) { return New-Failure 'no-source' 'homepage metadata missing' }
+        return New-Failure 'no-source' 'no verifiable upstream resolver for homepage'
     } catch {
         return New-Failure 'no-source' ("upstream unresolved: " + $_.Exception.Message)
     }
@@ -322,7 +639,7 @@ try {
         $manager = [string]$row.manager
         $self = [string]$row.selfupdate
         $mgr = Get-ManagerCandidate -Row $row -TargetOs $Os
-        $up = Get-AppUpstream -Manager $manager -ManagerResult $mgr -TargetOs $Os -CheckedAt $now
+        $up = Get-AppUpstream -Row $row -ManagerResult $mgr -TargetOs $Os -CheckedAt $now
 
         $managerCandidate = ''
         $appUpstream = ''
@@ -334,12 +651,14 @@ try {
         if ($mgr.ok) {
             $managerCandidate = $mgr.version
             foreach ($s in @($mgr.sources)) { [void]$sources.Add($s) }
+            if (-not [string]::IsNullOrWhiteSpace([string]$mgr.note)) { [void]$notes.Add([string]$mgr.note) }
         } else {
             [void]$notes.Add("manager $($mgr.kind): $($mgr.note)")
         }
         if ($up.ok) {
             $appUpstream = $up.version
             foreach ($s in @($up.sources)) { [void]$sources.Add($s) }
+            if (-not [string]::IsNullOrWhiteSpace([string]$up.note)) { [void]$notes.Add([string]$up.note) }
         } else {
             [void]$notes.Add("app_upstream $($up.kind): $($up.note)")
         }
