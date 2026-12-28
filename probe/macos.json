@@ -1,8 +1,8 @@
 {
   "schema_version": "v1",
   "os": "macos",
-  "generated_at": "2026-12-28T07:58:16Z",
-  "targets_fingerprint": "de1819b5de35235748aad29d11a0fca2a6793082e6c4d7a9ce878357b4195116",
+  "generated_at": "2026-12-28T11:54:26Z",
+  "targets_fingerprint": "ec48cf9920c3429ac822f3416cd487b5ddcb1ab67ccac275ad2f30e0531934d4",
   "entries": [
     {
       "app_id": "vscode",
@@ -24,7 +24,7 @@
           "url": "https://update.code.visualstudio.com/api/update/win32-x64/stable/latest"
         }
       ],
-      "checked_at": "2026-12-28T07:58:16Z",
+      "checked_at": "2026-12-28T11:54:26Z",
       "status": "ok",
       "note": "app_upstream via official VS Code stable update API"
     },
@@ -48,7 +48,7 @@
           "url": "https://github.com/obsidianmd/obsidian-releases/releases/latest"
         }
       ],
-      "checked_at": "2026-12-28T07:58:16Z",
+      "checked_at": "2026-12-28T11:54:26Z",
       "status": "ok",
       "note": "app_upstream via official obsidian-releases repository"
     },
@@ -72,7 +72,7 @@
           "url": "https://opencode.ai/update/api/latest/desktop/opencode"
         }
       ],
-      "checked_at": "2026-12-28T07:58:16Z",
+      "checked_at": "2026-12-28T11:54:26Z",
       "status": "ok",
       "note": "app_upstream via official opencode update API"
     },
@@ -96,7 +96,7 @@
           "url": "https://opencode.ai/update/api/latest/cli/opencode"
         }
       ],
-      "checked_at": "2026-12-28T07:58:16Z",
+      "checked_at": "2026-12-28T11:54:26Z",
       "status": "ok",
       "note": "app_upstream via official opencode update API"
     },
@@ -120,7 +120,7 @@
           "url": "https://upgrade.zenithspace.net/upgrade_server/v2/check_upgrade?app_id=APP_ZSPACE_DESKTOP_WIN&app_version=V0.0.0&nas_id=&plat=app&channel=zspace&skip_app_sync_upgrade=1"
         }
       ],
-      "checked_at": "2026-12-28T07:58:16Z",
+      "checked_at": "2026-12-28T11:54:26Z",
       "status": "ok",
       "note": "app_upstream via official zspace check_upgrade API"
     },
@@ -135,7 +135,7 @@
       "app_upstream": "",
       "benchmark": "",
       "sources": [],
-      "checked_at": "2026-12-28T07:58:16Z",
+      "checked_at": "2026-12-28T11:54:26Z",
       "status": "error",
       "note": "manager error: manager probe failed: Response status code does not indicate success: 404 (Not Found).; app_upstream error: manager metadata unavailable for upstream lookup"
     },
@@ -155,7 +155,7 @@
           "url": "https://formulae.brew.sh/api/cask/maccy.json"
         }
       ],
-      "checked_at": "2026-12-28T07:58:16Z",
+      "checked_at": "2026-12-28T11:54:26Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -179,7 +179,7 @@
           "url": "https://github.com/git-for-windows/git/releases/latest"
         }
       ],
-      "checked_at": "2026-12-28T07:58:16Z",
+      "checked_at": "2026-12-28T11:54:26Z",
       "status": "ok",
       "note": "app_upstream via official Git for Windows GitHub releases"
     },
@@ -203,7 +203,7 @@
           "url": "https://www.python.org/ftp/python/"
         }
       ],
-      "checked_at": "2026-12-28T07:58:16Z",
+      "checked_at": "2026-12-28T11:54:26Z",
       "status": "ok",
       "note": "app_upstream via official python.org FTP releases"
     },
@@ -227,7 +227,7 @@
           "url": "https://github.com/keepassxreboot/keepassxc/releases/latest"
         }
       ],
-      "checked_at": "2026-12-28T07:58:16Z",
+      "checked_at": "2026-12-28T11:54:26Z",
       "status": "ok",
       "note": "app_upstream via official KeePassXC GitHub releases"
     },
@@ -247,7 +247,7 @@
           "url": "https://formulae.brew.sh/api/cask/coteditor.json"
         }
       ],
-      "checked_at": "2026-12-28T07:58:16Z",
+      "checked_at": "2026-12-28T11:54:26Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -267,7 +267,7 @@
           "url": "https://formulae.brew.sh/api/cask/raycast.json"
         }
       ],
-      "checked_at": "2026-12-28T07:58:16Z",
+      "checked_at": "2026-12-28T11:54:26Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -287,7 +287,7 @@
           "url": "https://formulae.brew.sh/api/cask/iina.json"
         }
       ],
-      "checked_at": "2026-12-28T07:58:16Z",
+      "checked_at": "2026-12-28T11:54:26Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -307,7 +307,7 @@
           "url": "https://formulae.brew.sh/api/cask/spotify.json"
         }
       ],
-      "checked_at": "2026-12-28T07:58:16Z",
+      "checked_at": "2026-12-28T11:54:26Z",
       "status": "ok",
       "note": "app_upstream no-source: no public stable version on official spotify.com pages (tried https://www.spotify.com/us/download/windows/ and https://www.spotify.com/), official installer https://download.scdn.co/SpotifyFullSetupX64.exe exposes version only in large binary metadata"
     },
@@ -331,7 +331,7 @@
           "url": "https://github.com/pawelsalawa/letos/releases/latest"
         }
       ],
-      "checked_at": "2026-12-28T07:58:16Z",
+      "checked_at": "2026-12-28T11:54:26Z",
       "status": "ok",
       "note": "app_upstream via official letos GitHub releases"
     },
@@ -355,7 +355,7 @@
           "url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/latest"
         }
       ],
-      "checked_at": "2026-12-28T07:58:16Z",
+      "checked_at": "2026-12-28T11:54:26Z",
       "status": "ok",
       "note": "app_upstream via official Beekeeper Studio GitHub releases"
     },
@@ -379,9 +379,29 @@
           "url": "https://github.com/Auto-Explore/GitComet/releases/latest"
         }
       ],
-      "checked_at": "2026-12-28T07:58:16Z",
+      "checked_at": "2026-12-28T11:54:26Z",
       "status": "ok",
       "note": "app_upstream via official GitComet GitHub releases"
+    },
+    {
+      "app_id": "genoffice",
+      "os": "macos",
+      "manager": "cask",
+      "package": "genoffice",
+      "bucket": "",
+      "selfupdate": "y",
+      "manager_candidate": "0.15.893",
+      "app_upstream": "",
+      "benchmark": "0.15.893",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://formulae.brew.sh/api/cask/genoffice.json"
+        }
+      ],
+      "checked_at": "2026-12-28T11:54:26Z",
+      "status": "ok",
+      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     }
   ]
 }
