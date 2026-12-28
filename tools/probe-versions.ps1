@@ -55,7 +55,7 @@ $UpstreamResolvers = @{
     'pdfgear'           = @{ Kind = 'text'; Url = 'https://www.pdfgear.com/download/'; Regex = 'pdfgear_setup_v(\d+(?:\.\d+)+)\.exe'; Note = 'app_upstream via official PDFgear download page' }
     'python312'         = @{ Kind = 'text'; Url = 'https://www.python.org/ftp/python/'; Regex = 'href="(3\.12\.\d+)/"'; PickMax = $true; Note = 'app_upstream via official python.org FTP releases' }
     'keepassxc'         = @{ Kind = 'github'; Repo = 'keepassxreboot/keepassxc'; Note = 'app_upstream via official KeePassXC GitHub releases' }
-    'steam'             = @{ Kind = 'text'; Url = 'https://media.steampowered.com/client/steam_client_win64'; Regex = '"version"\s+"(\d+)"'; Note = 'app_upstream via official Steam client update manifest' }
+    'steam'             = @{ Kind = 'no-source'; Note = 'no comparable official client version published by Steam (steam_client_win64 manifest only exposes a client build number, not a version comparable with winget)' }
     'git'               = @{ Kind = 'github'; Repo = 'git-for-windows/git'; VersionRegex = '^v?(\d+)\.(\d+)\.(\d+)\.windows\.(\d+)$'; Replacement = '$1.$2.$3.$4'; Note = 'app_upstream via official Git for Windows GitHub releases' }
     'gitcomet'          = @{ Kind = 'github'; Repo = 'Auto-Explore/GitComet'; Note = 'app_upstream via official GitComet GitHub releases' }
     'betterbird'        = @{ Kind = 'text'; Url = 'https://www.betterbird.eu/downloads/'; Regex = 'Current version:\s*Betterbird\s+([0-9][0-9.]*)'; Note = 'app_upstream via official Betterbird downloads page' }
