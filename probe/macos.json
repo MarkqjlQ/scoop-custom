@@ -1,7 +1,7 @@
 {
   "schema_version": "v1",
   "os": "macos",
-  "generated_at": "2026-12-28T00:56:29Z",
+  "generated_at": "2026-12-28T02:41:26Z",
   "targets_fingerprint": "de1819b5de35235748aad29d11a0fca2a6793082e6c4d7a9ce878357b4195116",
   "entries": [
     {
@@ -12,17 +12,21 @@
       "bucket": "",
       "selfupdate": "n",
       "manager_candidate": "1.151.1",
-      "app_upstream": "",
-      "benchmark": "",
+      "app_upstream": "1.151.1",
+      "benchmark": "1.151.1",
       "sources": [
         {
           "type": "manager",
           "url": "https://formulae.brew.sh/api/cask/visual-studio-code.json"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://update.code.visualstudio.com/api/update/win32-x64/stable/latest"
         }
       ],
-      "checked_at": "2026-12-28T00:56:29Z",
-      "status": "no-source",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "checked_at": "2026-12-28T02:41:26Z",
+      "status": "ok",
+      "note": "app_upstream via official VS Code stable update API"
     },
     {
       "app_id": "obsidian",
@@ -32,17 +36,21 @@
       "bucket": "",
       "selfupdate": "y",
       "manager_candidate": "1.16.2",
-      "app_upstream": "",
+      "app_upstream": "1.16.2",
       "benchmark": "1.16.2",
       "sources": [
         {
           "type": "manager",
           "url": "https://formulae.brew.sh/api/cask/obsidian.json"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://github.com/obsidianmd/obsidian-releases/releases/latest"
         }
       ],
-      "checked_at": "2026-12-28T00:56:29Z",
+      "checked_at": "2026-12-28T02:41:26Z",
       "status": "ok",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "note": "app_upstream via official obsidian-releases repository"
     },
     {
       "app_id": "opencode-desktop",
@@ -52,17 +60,21 @@
       "bucket": "",
       "selfupdate": "y",
       "manager_candidate": "2.6.7",
-      "app_upstream": "",
+      "app_upstream": "2.6.7",
       "benchmark": "2.6.7",
       "sources": [
         {
           "type": "manager",
           "url": "https://formulae.brew.sh/api/cask/opencode-desktop.json"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://opencode.ai/update/api/latest/desktop/opencode"
         }
       ],
-      "checked_at": "2026-12-28T00:56:29Z",
+      "checked_at": "2026-12-28T02:41:26Z",
       "status": "ok",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "note": "app_upstream via official opencode update API"
     },
     {
       "app_id": "opencode",
@@ -72,17 +84,21 @@
       "bucket": "",
       "selfupdate": "n",
       "manager_candidate": "2.5.1",
-      "app_upstream": "",
-      "benchmark": "",
+      "app_upstream": "2.6.7",
+      "benchmark": "2.6.7",
       "sources": [
         {
           "type": "manager",
           "url": "https://formulae.brew.sh/api/formula/opencode.json"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://opencode.ai/update/api/latest/cli/opencode"
         }
       ],
-      "checked_at": "2026-12-28T00:56:29Z",
-      "status": "no-source",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "checked_at": "2026-12-28T02:41:26Z",
+      "status": "ok",
+      "note": "app_upstream via official opencode update API"
     },
     {
       "app_id": "zspace",
@@ -92,17 +108,21 @@
       "bucket": "",
       "selfupdate": "n",
       "manager_candidate": "2.47.2026112701,1796205420,112716",
-      "app_upstream": "",
-      "benchmark": "",
+      "app_upstream": "2.47.2026112701",
+      "benchmark": "2.47.2026112701,1796205420,112716",
       "sources": [
         {
           "type": "manager",
           "url": "https://formulae.brew.sh/api/cask/zspace.json"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://upgrade.zenithspace.net/upgrade_server/v2/check_upgrade?app_id=APP_ZSPACE_DESKTOP_WIN&app_version=V0.0.0&nas_id=&plat=app&channel=zspace&skip_app_sync_upgrade=1"
         }
       ],
-      "checked_at": "2026-12-28T00:56:29Z",
-      "status": "no-source",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "checked_at": "2026-12-28T02:41:26Z",
+      "status": "ok",
+      "note": "app_upstream via official zspace check_upgrade API"
     },
     {
       "app_id": "flclash",
@@ -115,7 +135,7 @@
       "app_upstream": "",
       "benchmark": "",
       "sources": [],
-      "checked_at": "2026-12-28T00:56:29Z",
+      "checked_at": "2026-12-28T02:41:26Z",
       "status": "error",
       "note": "manager error: manager probe failed: Response status code does not indicate success: 404 (Not Found).; app_upstream error: manager metadata unavailable for upstream lookup"
     },
@@ -135,7 +155,7 @@
           "url": "https://formulae.brew.sh/api/cask/maccy.json"
         }
       ],
-      "checked_at": "2026-12-28T00:56:29Z",
+      "checked_at": "2026-12-28T02:41:26Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -147,17 +167,21 @@
       "bucket": "",
       "selfupdate": "n",
       "manager_candidate": "2.98.0",
-      "app_upstream": "",
-      "benchmark": "",
+      "app_upstream": "2.56.1.2",
+      "benchmark": "2.98.0",
       "sources": [
         {
           "type": "manager",
           "url": "https://formulae.brew.sh/api/formula/git.json"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://github.com/git-for-windows/git/releases/latest"
         }
       ],
-      "checked_at": "2026-12-28T00:56:29Z",
-      "status": "no-source",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "checked_at": "2026-12-28T02:41:26Z",
+      "status": "ok",
+      "note": "app_upstream via official Git for Windows GitHub releases"
     },
     {
       "app_id": "python312",
@@ -167,17 +191,21 @@
       "bucket": "",
       "selfupdate": "n",
       "manager_candidate": "3.12.16",
-      "app_upstream": "",
-      "benchmark": "",
+      "app_upstream": "3.12.16",
+      "benchmark": "3.12.16",
       "sources": [
         {
           "type": "manager",
           "url": "https://formulae.brew.sh/api/formula/python%403.12.json"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://www.python.org/ftp/python/"
         }
       ],
-      "checked_at": "2026-12-28T00:56:29Z",
-      "status": "no-source",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "checked_at": "2026-12-28T02:41:26Z",
+      "status": "ok",
+      "note": "app_upstream via official python.org FTP releases"
     },
     {
       "app_id": "keepassxc",
@@ -187,17 +215,21 @@
       "bucket": "",
       "selfupdate": "n",
       "manager_candidate": "2.8.0,2.8.0-1",
-      "app_upstream": "",
-      "benchmark": "",
+      "app_upstream": "2.8.0",
+      "benchmark": "2.8.0,2.8.0-1",
       "sources": [
         {
           "type": "manager",
           "url": "https://formulae.brew.sh/api/cask/keepassxc.json"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://github.com/keepassxreboot/keepassxc/releases/latest"
         }
       ],
-      "checked_at": "2026-12-28T00:56:29Z",
-      "status": "no-source",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "checked_at": "2026-12-28T02:41:26Z",
+      "status": "ok",
+      "note": "app_upstream via official KeePassXC GitHub releases"
     },
     {
       "app_id": "coteditor",
@@ -215,7 +247,7 @@
           "url": "https://formulae.brew.sh/api/cask/coteditor.json"
         }
       ],
-      "checked_at": "2026-12-28T00:56:29Z",
+      "checked_at": "2026-12-28T02:41:26Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -235,7 +267,7 @@
           "url": "https://formulae.brew.sh/api/cask/raycast.json"
         }
       ],
-      "checked_at": "2026-12-28T00:56:29Z",
+      "checked_at": "2026-12-28T02:41:26Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -255,7 +287,7 @@
           "url": "https://formulae.brew.sh/api/cask/iina.json"
         }
       ],
-      "checked_at": "2026-12-28T00:56:29Z",
+      "checked_at": "2026-12-28T02:41:26Z",
       "status": "no-source",
       "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
     },
@@ -275,9 +307,9 @@
           "url": "https://formulae.brew.sh/api/cask/spotify.json"
         }
       ],
-      "checked_at": "2026-12-28T00:56:29Z",
+      "checked_at": "2026-12-28T02:41:26Z",
       "status": "ok",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "note": "app_upstream no-source: no public stable version on official spotify.com pages (tried https://www.spotify.com/us/download/windows/ and https://www.spotify.com/), official installer https://download.scdn.co/SpotifyFullSetupX64.exe exposes version only in large binary metadata"
     },
     {
       "app_id": "letos",
@@ -287,17 +319,21 @@
       "bucket": "",
       "selfupdate": "n",
       "manager_candidate": "4.0.4",
-      "app_upstream": "",
-      "benchmark": "",
+      "app_upstream": "4.0.4",
+      "benchmark": "4.0.4",
       "sources": [
         {
           "type": "manager",
           "url": "https://formulae.brew.sh/api/cask/letos.json"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://github.com/pawelsalawa/letos/releases/latest"
         }
       ],
-      "checked_at": "2026-12-28T00:56:29Z",
-      "status": "no-source",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "checked_at": "2026-12-28T02:41:26Z",
+      "status": "ok",
+      "note": "app_upstream via official letos GitHub releases"
     },
     {
       "app_id": "beekeeper-studio",
@@ -307,17 +343,21 @@
       "bucket": "",
       "selfupdate": "y",
       "manager_candidate": "6.3.7",
-      "app_upstream": "",
+      "app_upstream": "6.3.7",
       "benchmark": "6.3.7",
       "sources": [
         {
           "type": "manager",
           "url": "https://formulae.brew.sh/api/cask/beekeeper-studio.json"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/latest"
         }
       ],
-      "checked_at": "2026-12-28T00:56:29Z",
+      "checked_at": "2026-12-28T02:41:26Z",
       "status": "ok",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "note": "app_upstream via official Beekeeper Studio GitHub releases"
     },
     {
       "app_id": "gitcomet",
@@ -327,17 +367,21 @@
       "bucket": "",
       "selfupdate": "n",
       "manager_candidate": "0.4.0",
-      "app_upstream": "",
-      "benchmark": "",
+      "app_upstream": "0.4.0",
+      "benchmark": "0.4.0",
       "sources": [
         {
           "type": "manager",
           "url": "https://formulae.brew.sh/api/cask/gitcomet.json"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://github.com/Auto-Explore/GitComet/releases/latest"
         }
       ],
-      "checked_at": "2026-12-28T00:56:29Z",
-      "status": "no-source",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "checked_at": "2026-12-28T02:41:26Z",
+      "status": "ok",
+      "note": "app_upstream via official GitComet GitHub releases"
     }
   ]
 }

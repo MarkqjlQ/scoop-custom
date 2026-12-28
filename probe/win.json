@@ -1,7 +1,7 @@
 {
   "schema_version": "v1",
   "os": "win",
-  "generated_at": "2026-12-28T00:56:25Z",
+  "generated_at": "2026-12-28T02:40:40Z",
   "targets_fingerprint": "238276b9297ae098a6b8fb3b0e34b51f53f078dd5a5d696d69ba8d78bd2ffe08",
   "entries": [
     {
@@ -21,10 +21,10 @@
         },
         {
           "type": "app_upstream",
-          "url": "https://api.github.com/repos/Koimsurai/Arke/releases/latest"
+          "url": "https://github.com/Koimsurai/Arke/releases/latest"
         }
       ],
-      "checked_at": "2026-12-28T00:56:25Z",
+      "checked_at": "2026-12-28T02:40:40Z",
       "status": "ok",
       "note": ""
     },
@@ -35,13 +35,22 @@
       "package": "Flow-Launcher.Flow-Launcher",
       "bucket": "",
       "selfupdate": "n",
-      "manager_candidate": "",
-      "app_upstream": "",
-      "benchmark": "",
-      "sources": [],
-      "checked_at": "2026-12-28T00:56:25Z",
-      "status": "error",
-      "note": "manager error: winget show failed with exit code -1978335230; app_upstream error: manager metadata unavailable for upstream lookup"
+      "manager_candidate": "2.1.4",
+      "app_upstream": "2.1.4",
+      "benchmark": "2.1.4",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://github.com/microsoft/winget-pkgs"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://github.com/Flow-Launcher/Flow.Launcher/releases/latest"
+        }
+      ],
+      "checked_at": "2026-12-28T02:40:40Z",
+      "status": "ok",
+      "note": ""
     },
     {
       "app_id": "everything",
@@ -50,13 +59,22 @@
       "package": "voidtools.Everything",
       "bucket": "",
       "selfupdate": "n",
-      "manager_candidate": "",
-      "app_upstream": "",
-      "benchmark": "",
-      "sources": [],
-      "checked_at": "2026-12-28T00:56:25Z",
-      "status": "error",
-      "note": "manager error: winget show failed with exit code -1978335230; app_upstream error: manager metadata unavailable for upstream lookup"
+      "manager_candidate": "1.4.1.1032",
+      "app_upstream": "1.4.1.1032",
+      "benchmark": "1.4.1.1032",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://github.com/microsoft/winget-pkgs"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://www.voidtools.com/downloads/"
+        }
+      ],
+      "checked_at": "2026-12-28T02:40:40Z",
+      "status": "ok",
+      "note": "app_upstream via official voidtools downloads page"
     },
     {
       "app_id": "vscode",
@@ -65,13 +83,22 @@
       "package": "Microsoft.VisualStudioCode",
       "bucket": "",
       "selfupdate": "n",
-      "manager_candidate": "",
-      "app_upstream": "",
-      "benchmark": "",
-      "sources": [],
-      "checked_at": "2026-12-28T00:56:25Z",
-      "status": "error",
-      "note": "manager error: winget show failed with exit code -1978335230; app_upstream error: manager metadata unavailable for upstream lookup"
+      "manager_candidate": "1.151.1",
+      "app_upstream": "1.151.1",
+      "benchmark": "1.151.1",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://github.com/microsoft/winget-pkgs"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://update.code.visualstudio.com/api/update/win32-x64/stable/latest"
+        }
+      ],
+      "checked_at": "2026-12-28T02:40:40Z",
+      "status": "ok",
+      "note": "app_upstream via official VS Code stable update API"
     },
     {
       "app_id": "obsidian",
@@ -81,17 +108,21 @@
       "bucket": "extras",
       "selfupdate": "y",
       "manager_candidate": "1.16.2",
-      "app_upstream": "",
+      "app_upstream": "1.16.2",
       "benchmark": "1.16.2",
       "sources": [
         {
           "type": "manager",
           "url": "https://raw.githubusercontent.com/ScoopInstaller/Extras/master/bucket/obsidian.json"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://github.com/obsidianmd/obsidian-releases/releases/latest"
         }
       ],
-      "checked_at": "2026-12-28T00:56:25Z",
+      "checked_at": "2026-12-28T02:40:40Z",
       "status": "ok",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "note": "app_upstream via official obsidian-releases repository"
     },
     {
       "app_id": "opencode-desktop",
@@ -100,13 +131,22 @@
       "package": "Anomaly.OpenCode.Desktop",
       "bucket": "",
       "selfupdate": "y",
-      "manager_candidate": "",
-      "app_upstream": "",
-      "benchmark": "",
-      "sources": [],
-      "checked_at": "2026-12-28T00:56:25Z",
-      "status": "error",
-      "note": "manager error: winget show failed with exit code -1978335230; app_upstream error: manager metadata unavailable for upstream lookup"
+      "manager_candidate": "2.6.7",
+      "app_upstream": "2.6.7",
+      "benchmark": "2.6.7",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://github.com/microsoft/winget-pkgs"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://opencode.ai/update/api/latest/desktop/opencode"
+        }
+      ],
+      "checked_at": "2026-12-28T02:40:40Z",
+      "status": "ok",
+      "note": "app_upstream via official opencode update API"
     },
     {
       "app_id": "opencode",
@@ -116,17 +156,21 @@
       "bucket": "main",
       "selfupdate": "n",
       "manager_candidate": "2.6.7",
-      "app_upstream": "",
-      "benchmark": "",
+      "app_upstream": "2.6.7",
+      "benchmark": "2.6.7",
       "sources": [
         {
           "type": "manager",
           "url": "https://raw.githubusercontent.com/ScoopInstaller/Main/master/bucket/opencode.json"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://opencode.ai/update/api/latest/cli/opencode"
         }
       ],
-      "checked_at": "2026-12-28T00:56:25Z",
-      "status": "no-source",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "checked_at": "2026-12-28T02:40:40Z",
+      "status": "ok",
+      "note": "app_upstream via official opencode update API"
     },
     {
       "app_id": "tinymediamanager",
@@ -136,17 +180,21 @@
       "bucket": "",
       "selfupdate": "n",
       "manager_candidate": "5.3.6",
-      "app_upstream": "",
-      "benchmark": "",
+      "app_upstream": "5.3.6",
+      "benchmark": "5.3.6",
       "sources": [
         {
           "type": "manager",
           "url": "https://community.chocolatey.org/api/v2/FindPackagesById()?id='tinymediamanager'"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://release.tinymediamanager.org/download_v5.html"
         }
       ],
-      "checked_at": "2026-12-28T00:56:25Z",
-      "status": "no-source",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "checked_at": "2026-12-28T02:40:40Z",
+      "status": "ok",
+      "note": "app_upstream via official tinyMediaManager release site"
     },
     {
       "app_id": "flclash",
@@ -155,13 +203,22 @@
       "package": "chen08209.FlClash",
       "bucket": "",
       "selfupdate": "y",
-      "manager_candidate": "",
-      "app_upstream": "",
-      "benchmark": "",
-      "sources": [],
-      "checked_at": "2026-12-28T00:56:25Z",
-      "status": "error",
-      "note": "manager error: winget show failed with exit code -1978335230; app_upstream error: manager metadata unavailable for upstream lookup"
+      "manager_candidate": "0.9.7+2026122018",
+      "app_upstream": "0.9.7",
+      "benchmark": "0.9.7+2026122018",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://github.com/microsoft/winget-pkgs"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://github.com/concord-net/FlClash/releases/latest"
+        }
+      ],
+      "checked_at": "2026-12-28T02:40:40Z",
+      "status": "ok",
+      "note": ""
     },
     {
       "app_id": "sumatrapdf",
@@ -170,13 +227,22 @@
       "package": "SumatraPDF.SumatraPDF",
       "bucket": "",
       "selfupdate": "n",
-      "manager_candidate": "",
-      "app_upstream": "",
-      "benchmark": "",
-      "sources": [],
-      "checked_at": "2026-12-28T00:56:25Z",
-      "status": "error",
-      "note": "manager error: winget show failed with exit code -1978335230; app_upstream error: manager metadata unavailable for upstream lookup"
+      "manager_candidate": "3.6.1",
+      "app_upstream": "3.6.1",
+      "benchmark": "3.6.1",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://github.com/microsoft/winget-pkgs"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://github.com/sumatrapdfreader/sumatrapdf/releases/latest"
+        }
+      ],
+      "checked_at": "2026-12-28T02:40:40Z",
+      "status": "ok",
+      "note": "app_upstream via official SumatraPDF GitHub releases"
     },
     {
       "app_id": "pdfgear",
@@ -185,13 +251,22 @@
       "package": "PDFgear.PDFgear",
       "bucket": "",
       "selfupdate": "n",
-      "manager_candidate": "",
-      "app_upstream": "",
-      "benchmark": "",
-      "sources": [],
-      "checked_at": "2026-12-28T00:56:25Z",
-      "status": "error",
-      "note": "manager error: winget show failed with exit code -1978335230; app_upstream error: manager metadata unavailable for upstream lookup"
+      "manager_candidate": "3.0.2",
+      "app_upstream": "3.0.2",
+      "benchmark": "3.0.2",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://github.com/microsoft/winget-pkgs"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://www.pdfgear.com/download/"
+        }
+      ],
+      "checked_at": "2026-12-28T02:40:40Z",
+      "status": "ok",
+      "note": "app_upstream via official PDFgear download page"
     },
     {
       "app_id": "7zip",
@@ -201,17 +276,21 @@
       "bucket": "main",
       "selfupdate": "n",
       "manager_candidate": "26.06",
-      "app_upstream": "",
-      "benchmark": "",
+      "app_upstream": "26.06",
+      "benchmark": "26.06",
       "sources": [
         {
           "type": "manager",
           "url": "https://raw.githubusercontent.com/ScoopInstaller/Main/master/bucket/7zip.json"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://github.com/ip7z/7zip/releases/latest"
         }
       ],
-      "checked_at": "2026-12-28T00:56:25Z",
-      "status": "no-source",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "checked_at": "2026-12-28T02:40:40Z",
+      "status": "ok",
+      "note": "app_upstream via scoop manifest checkver (GitHub)"
     },
     {
       "app_id": "zspace",
@@ -221,17 +300,21 @@
       "bucket": "custom",
       "selfupdate": "n",
       "manager_candidate": "2.47.2026112701",
-      "app_upstream": "",
-      "benchmark": "",
+      "app_upstream": "2.47.2026112701",
+      "benchmark": "2.47.2026112701",
       "sources": [
         {
           "type": "manager",
           "url": "https://raw.githubusercontent.com/MarkqjlQ/scoop-custom/main/bucket/zspace.json"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://upgrade.zenithspace.net/upgrade_server/v2/check_upgrade?app_id=APP_ZSPACE_DESKTOP_WIN&app_version=V0.0.0&nas_id=&plat=app&channel=zspace&skip_app_sync_upgrade=1"
         }
       ],
-      "checked_at": "2026-12-28T00:56:25Z",
-      "status": "no-source",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "checked_at": "2026-12-28T02:40:40Z",
+      "status": "ok",
+      "note": "app_upstream via official zspace check_upgrade API"
     },
     {
       "app_id": "git",
@@ -241,17 +324,21 @@
       "bucket": "main",
       "selfupdate": "n",
       "manager_candidate": "2.56.1.2",
-      "app_upstream": "",
-      "benchmark": "",
+      "app_upstream": "2.56.1.2",
+      "benchmark": "2.56.1.2",
       "sources": [
         {
           "type": "manager",
           "url": "https://raw.githubusercontent.com/ScoopInstaller/Main/master/bucket/git.json"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://github.com/git-for-windows/git/releases/latest"
         }
       ],
-      "checked_at": "2026-12-28T00:56:25Z",
-      "status": "no-source",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "checked_at": "2026-12-28T02:40:40Z",
+      "status": "ok",
+      "note": "app_upstream via official Git for Windows GitHub releases"
     },
     {
       "app_id": "python312",
@@ -260,13 +347,22 @@
       "package": "Python.Python.3.12",
       "bucket": "",
       "selfupdate": "n",
-      "manager_candidate": "",
-      "app_upstream": "",
-      "benchmark": "",
-      "sources": [],
-      "checked_at": "2026-12-28T00:56:25Z",
-      "status": "error",
-      "note": "manager error: winget show failed with exit code -1978335230; app_upstream error: manager metadata unavailable for upstream lookup"
+      "manager_candidate": "3.12.10",
+      "app_upstream": "3.12.16",
+      "benchmark": "3.12.16",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://github.com/microsoft/winget-pkgs"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://www.python.org/ftp/python/"
+        }
+      ],
+      "checked_at": "2026-12-28T02:40:40Z",
+      "status": "ok",
+      "note": "app_upstream via official python.org FTP releases"
     },
     {
       "app_id": "keepassxc",
@@ -275,13 +371,22 @@
       "package": "KeePassXCTeam.KeePassXC",
       "bucket": "",
       "selfupdate": "n",
-      "manager_candidate": "",
-      "app_upstream": "",
-      "benchmark": "",
-      "sources": [],
-      "checked_at": "2026-12-28T00:56:25Z",
-      "status": "error",
-      "note": "manager error: winget show failed with exit code -1978335230; app_upstream error: manager metadata unavailable for upstream lookup"
+      "manager_candidate": "2.8.0",
+      "app_upstream": "2.8.0",
+      "benchmark": "2.8.0",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://github.com/microsoft/winget-pkgs"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://github.com/keepassxreboot/keepassxc/releases/latest"
+        }
+      ],
+      "checked_at": "2026-12-28T02:40:40Z",
+      "status": "ok",
+      "note": "app_upstream via official KeePassXC GitHub releases"
     },
     {
       "app_id": "steam",
@@ -290,13 +395,22 @@
       "package": "Valve.Steam",
       "bucket": "",
       "selfupdate": "y",
-      "manager_candidate": "",
-      "app_upstream": "",
-      "benchmark": "",
-      "sources": [],
-      "checked_at": "2026-12-28T00:56:25Z",
-      "status": "error",
-      "note": "manager error: winget show failed with exit code -1978335230; app_upstream error: manager metadata unavailable for upstream lookup"
+      "manager_candidate": "2.10.91.91",
+      "app_upstream": "1797911173",
+      "benchmark": "1797911173",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://github.com/microsoft/winget-pkgs"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://media.steampowered.com/client/steam_client_win64"
+        }
+      ],
+      "checked_at": "2026-12-28T02:40:40Z",
+      "status": "ok",
+      "note": "app_upstream via official Steam client update manifest"
     },
     {
       "app_id": "notepad4",
@@ -315,10 +429,10 @@
         },
         {
           "type": "app_upstream",
-          "url": "https://api.github.com/repos/zufuliu/notepad4/releases/latest"
+          "url": "https://github.com/zufuliu/notepad4/releases/latest"
         }
       ],
-      "checked_at": "2026-12-28T00:56:25Z",
+      "checked_at": "2026-12-28T02:40:40Z",
       "status": "ok",
       "note": ""
     },
@@ -339,10 +453,10 @@
         },
         {
           "type": "app_upstream",
-          "url": "https://api.github.com/repos/mpvnet-player/mpv.net/releases/latest"
+          "url": "https://github.com/mpvnet-player/mpv.net/releases/latest"
         }
       ],
-      "checked_at": "2026-12-28T00:56:25Z",
+      "checked_at": "2026-12-28T02:40:40Z",
       "status": "ok",
       "note": ""
     },
@@ -362,9 +476,9 @@
           "url": "https://raw.githubusercontent.com/ScoopInstaller/Extras/master/bucket/spotify.json"
         }
       ],
-      "checked_at": "2026-12-28T00:56:25Z",
+      "checked_at": "2026-12-28T02:40:40Z",
       "status": "no-source",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "note": "app_upstream no-source: no public stable version on official spotify.com pages (tried https://www.spotify.com/us/download/windows/ and https://www.spotify.com/), official installer https://download.scdn.co/SpotifyFullSetupX64.exe exposes version only in large binary metadata"
     },
     {
       "app_id": "letos",
@@ -374,17 +488,21 @@
       "bucket": "extras",
       "selfupdate": "n",
       "manager_candidate": "4.0.4",
-      "app_upstream": "",
-      "benchmark": "",
+      "app_upstream": "4.0.4",
+      "benchmark": "4.0.4",
       "sources": [
         {
           "type": "manager",
           "url": "https://raw.githubusercontent.com/ScoopInstaller/Extras/master/bucket/letos.json"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://github.com/pawelsalawa/letos/releases/latest"
         }
       ],
-      "checked_at": "2026-12-28T00:56:25Z",
-      "status": "no-source",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "checked_at": "2026-12-28T02:40:40Z",
+      "status": "ok",
+      "note": "app_upstream via official letos GitHub releases"
     },
     {
       "app_id": "beekeeper-studio",
@@ -394,17 +512,21 @@
       "bucket": "extras",
       "selfupdate": "n",
       "manager_candidate": "6.3.7",
-      "app_upstream": "",
-      "benchmark": "",
+      "app_upstream": "6.3.7",
+      "benchmark": "6.3.7",
       "sources": [
         {
           "type": "manager",
           "url": "https://raw.githubusercontent.com/ScoopInstaller/Extras/master/bucket/beekeeper-studio.json"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/latest"
         }
       ],
-      "checked_at": "2026-12-28T00:56:25Z",
-      "status": "no-source",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "checked_at": "2026-12-28T02:40:40Z",
+      "status": "ok",
+      "note": "app_upstream via official Beekeeper Studio GitHub releases"
     },
     {
       "app_id": "argus",
@@ -413,13 +535,22 @@
       "package": "Ray-lea.Argus",
       "bucket": "",
       "selfupdate": "y",
-      "manager_candidate": "",
-      "app_upstream": "",
-      "benchmark": "",
-      "sources": [],
-      "checked_at": "2026-12-28T00:56:25Z",
-      "status": "error",
-      "note": "manager error: winget show failed with exit code -1978335230; app_upstream error: manager metadata unavailable for upstream lookup"
+      "manager_candidate": "0.9.2",
+      "app_upstream": "0.9.2",
+      "benchmark": "0.9.2",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://github.com/microsoft/winget-pkgs"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://github.com/Ray-lea/Argus/releases/latest"
+        }
+      ],
+      "checked_at": "2026-12-28T02:40:40Z",
+      "status": "ok",
+      "note": ""
     },
     {
       "app_id": "gitcomet",
@@ -428,13 +559,22 @@
       "package": "AutoExplore.GitComet",
       "bucket": "",
       "selfupdate": "n",
-      "manager_candidate": "",
-      "app_upstream": "",
-      "benchmark": "",
-      "sources": [],
-      "checked_at": "2026-12-28T00:56:25Z",
-      "status": "error",
-      "note": "manager error: winget show failed with exit code -1978335230; app_upstream error: manager metadata unavailable for upstream lookup"
+      "manager_candidate": "0.3.6",
+      "app_upstream": "0.4.0",
+      "benchmark": "0.4.0",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://github.com/microsoft/winget-pkgs"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://github.com/Auto-Explore/GitComet/releases/latest"
+        }
+      ],
+      "checked_at": "2026-12-28T02:40:40Z",
+      "status": "ok",
+      "note": "app_upstream via official GitComet GitHub releases"
     },
     {
       "app_id": "betterbird",
@@ -443,13 +583,22 @@
       "package": "Betterbird.Betterbird",
       "bucket": "",
       "selfupdate": "n",
-      "manager_candidate": "",
-      "app_upstream": "",
-      "benchmark": "",
-      "sources": [],
-      "checked_at": "2026-12-28T00:56:25Z",
-      "status": "error",
-      "note": "manager error: winget show failed with exit code -1978335230; app_upstream error: manager metadata unavailable for upstream lookup"
+      "manager_candidate": "153.9.0",
+      "app_upstream": "153.9.0",
+      "benchmark": "153.9.0",
+      "sources": [
+        {
+          "type": "manager",
+          "url": "https://github.com/microsoft/winget-pkgs"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://www.betterbird.eu/downloads/"
+        }
+      ],
+      "checked_at": "2026-12-28T02:40:40Z",
+      "status": "ok",
+      "note": "app_upstream via official Betterbird downloads page"
     },
     {
       "app_id": "geekuninstaller",
@@ -459,17 +608,21 @@
       "bucket": "extras",
       "selfupdate": "n",
       "manager_candidate": "1.6.1.201",
-      "app_upstream": "",
-      "benchmark": "",
+      "app_upstream": "1.6.1.201",
+      "benchmark": "1.6.1.201",
       "sources": [
         {
           "type": "manager",
           "url": "https://raw.githubusercontent.com/ScoopInstaller/Extras/master/bucket/geekuninstaller.json"
+        },
+        {
+          "type": "app_upstream",
+          "url": "https://geekuninstaller.com/download"
         }
       ],
-      "checked_at": "2026-12-28T00:56:25Z",
-      "status": "no-source",
-      "note": "app_upstream no-source: no verifiable upstream resolver for homepage"
+      "checked_at": "2026-12-28T02:40:40Z",
+      "status": "ok",
+      "note": "app_upstream via official geekuninstaller download page"
     },
     {
       "app_id": "smooth",
@@ -488,10 +641,10 @@
         },
         {
           "type": "app_upstream",
-          "url": "https://api.github.com/repos/fursonek/smooth/releases/latest"
+          "url": "https://github.com/fursonek/smooth/releases/latest"
         }
       ],
-      "checked_at": "2026-12-28T00:56:25Z",
+      "checked_at": "2026-12-28T02:40:40Z",
       "status": "ok",
       "note": ""
     }
