@@ -24,6 +24,7 @@ $ProgressPreference = 'SilentlyContinue'
 
 $AppsHeader = 'app_id,name,os,manager,package,bucket,scope,enabled,version,selfupdate,note'
 $UtcFormat = 'yyyy-MM-ddTHH:mm:ssZ'
+$VersionFormatRegex = '^[A-Za-z0-9][A-Za-z0-9._+-]*$'
 $RequestTimeoutSec = 20
 $script:Token = if ($env:GITHUB_TOKEN) { $env:GITHUB_TOKEN } elseif ($env:GH_TOKEN) { $env:GH_TOKEN } else { $null }
 $script:GhHeaders = @{ 'User-Agent' = 'scoop-custom-probe'; 'Accept' = 'application/vnd.github+json' }
@@ -52,13 +53,19 @@ $UpstreamResolvers = @{
     'beekeeper-studio'  = @{ Kind = 'github'; Repo = 'beekeeper-studio/beekeeper-studio'; Note = 'app_upstream via official Beekeeper Studio GitHub releases' }
     'everything'        = @{ Kind = 'text'; Url = 'https://www.voidtools.com/downloads/'; Regex = '<h2[^>]*>\s*Download Everything\s+(\d+(?:\.\d+)+)\s*</h2>'; Note = 'app_upstream via official voidtools downloads page' }
     'vscode'            = @{ Kind = 'json'; Url = 'https://update.code.visualstudio.com/api/update/win32-x64/stable/latest'; JsonPath = '$.productVersion'; Note = 'app_upstream via official VS Code stable update API' }
+    'vscode@macos'      = @{ Kind = 'json'; Url = 'https://update.code.visualstudio.com/api/update/darwin/stable/latest'; JsonPath = '$.productVersion'; Note = 'app_upstream via official VS Code macOS stable update API' }
     'sumatrapdf'        = @{ Kind = 'github'; Repo = 'sumatrapdfreader/sumatrapdf'; VersionRegex = '^v?(\d+(?:\.\d+)*)'; Note = 'app_upstream via official SumatraPDF GitHub releases' }
     'pdfgear'           = @{ Kind = 'text'; Url = 'https://www.pdfgear.com/download/'; Regex = 'pdfgear_setup_v(\d+(?:\.\d+)+)\.exe'; Note = 'app_upstream via official PDFgear download page' }
     'python312'         = @{ Kind = 'text'; Url = 'https://www.python.org/ftp/python/'; Regex = 'href="(3\.12\.\d+)/"'; PickMax = $true; Note = 'app_upstream via official python.org FTP releases' }
     'keepassxc'         = @{ Kind = 'github'; Repo = 'keepassxreboot/keepassxc'; Note = 'app_upstream via official KeePassXC GitHub releases' }
     'steam'             = @{ Kind = 'no-source'; Note = 'no comparable official client version published by Steam (steam_client_win64 manifest only exposes a client build number, not a version comparable with winget)' }
     'git'               = @{ Kind = 'github'; Repo = 'git-for-windows/git'; VersionRegex = '^v?(\d+)\.(\d+)\.(\d+)\.windows\.(\d+)$'; Replacement = '$1.$2.$3.$4'; Note = 'app_upstream via official Git for Windows GitHub releases' }
+    'git@macos'         = @{ Kind = 'text'; Url = 'https://git-scm.com/install/mac'; Regex = 'Latest version:\s*([0-9]+(?:\.[0-9]+)+)'; Note = 'app_upstream via official Git for macOS install page' }
     'gitcomet'          = @{ Kind = 'github'; Repo = 'Auto-Explore/GitComet'; Note = 'app_upstream via official GitComet GitHub releases' }
+    'maccy'             = @{ Kind = 'github'; Repo = 'p0deje/Maccy'; Note = 'app_upstream via official Maccy GitHub releases' }
+    'coteditor'         = @{ Kind = 'github'; Repo = 'coteditor/CotEditor'; Note = 'app_upstream via official CotEditor GitHub releases' }
+    'iina'              = @{ Kind = 'github'; Repo = 'iina/iina'; Note = 'app_upstream via official IINA GitHub releases' }
+    'raycast'           = @{ Kind = 'redirect'; Url = 'https://www.raycast.com/download'; Regex = 'Raycast_([0-9]+(?:\.[0-9]+)+)_'; Note = 'app_upstream via official Raycast download redirect' }
     'betterbird'        = @{ Kind = 'text'; Url = 'https://www.betterbird.eu/downloads/'; Regex = 'Current version:\s*Betterbird\s+([0-9][0-9.]*)'; Note = 'app_upstream via official Betterbird downloads page' }
     'spotify'           = @{ Kind = 'manager-only'; Os = 'win'; Note = 'manager-only exception: no verifiable official upstream; Scoop extras manifest is the authoritative source'; OtherOsNote = 'no public stable version on official spotify.com pages (tried https://www.spotify.com/us/download/windows/ and https://www.spotify.com/), official installer https://download.scdn.co/SpotifyFullSetupX64.exe exposes version only in large binary metadata' }
 }
@@ -198,6 +205,16 @@ function ConvertTo-NormalizedVersion {
     return ($v -replace '^[vV]', '').Trim()
 }
 
+function ConvertTo-NormalizedCaskVersion {
+    param([string]$Value)
+    foreach ($part in @(([string]$Value) -split ',')) {
+        $cand = $part.Trim()
+        if ([string]::IsNullOrWhiteSpace($cand)) { continue }
+        if ($cand -match $VersionFormatRegex) { return $cand }
+    }
+    return ''
+}
+
 function Get-JsonPathValue {
     param($Document, [string]$Path)
     if ([string]::IsNullOrWhiteSpace($Path) -or -not $Path.StartsWith('$')) { return $null }
@@ -262,6 +279,33 @@ function Invoke-UpstreamResolver {
         $raw = Get-JsonPathValue -Document $doc -Path ([string]$Resolver.JsonPath)
         if ($null -eq $raw) { throw "jsonpath '$($Resolver.JsonPath)' not found" }
         $ver = ConvertTo-NormalizedVersion -Value ([string]$raw) -VersionRegex ([string]$Resolver.VersionRegex) -Replacement ([string]$Resolver.Replacement)
+        if ([string]::IsNullOrWhiteSpace($ver)) { throw 'version field empty' }
+        return New-UpstreamOk -Version $ver -SourceUrl $url -Note ([string]$Resolver.Note)
+    }
+    if ($kind -eq 'redirect') {
+        $url = [string]$Resolver.Url
+        $finalUri = ''
+        $requestErr = ''
+        try {
+            $resp = Invoke-WebRequest -Uri $url -Method Head -Headers $script:PlainHeaders -TimeoutSec $RequestTimeoutSec -ErrorAction Stop
+            try { $finalUri = [string]$resp.BaseResponse.RequestMessage.RequestUri.AbsoluteUri } catch { $finalUri = '' }
+        } catch {
+            $requestErr = $_.Exception.Message
+        }
+        if ([string]::IsNullOrWhiteSpace($finalUri)) {
+            $curlCmd = Get-Command curl.exe -CommandType Application -ErrorAction SilentlyContinue
+            if ($null -eq $curlCmd) { $curlCmd = Get-Command curl -CommandType Application -ErrorAction SilentlyContinue }
+            if ($null -eq $curlCmd) { throw ("redirect final url unavailable: " + $requestErr) }
+            $curlOut = @(& $curlCmd.Source -sS -I -L --max-time ([string]$RequestTimeoutSec) $url 2>$null)
+            if ($LASTEXITCODE -ne 0) { throw ("redirect request failed: curl exit " + $LASTEXITCODE) }
+            $locMatches = @([regex]::Matches(($curlOut -join "`n"), '(?im)^location:\s*(\S+)\s*$'))
+            if ($locMatches.Count -gt 0) { $finalUri = $locMatches[$locMatches.Count - 1].Groups[1].Value.Trim() }
+        }
+        if ([string]::IsNullOrWhiteSpace($finalUri)) { throw 'redirect final url unavailable' }
+        $m = [regex]::Match($finalUri, [string]$Resolver.Regex)
+        if (-not $m.Success) { throw 'redirect url did not match version rule' }
+        $raw = if ($m.Groups.Count -gt 1) { $m.Groups[1].Value } else { $m.Value }
+        $ver = ConvertTo-NormalizedVersion -Value $raw -VersionRegex ([string]$Resolver.VersionRegex) -Replacement ([string]$Resolver.Replacement)
         if ([string]::IsNullOrWhiteSpace($ver)) { throw 'version field empty' }
         return New-UpstreamOk -Version $ver -SourceUrl $url -Note ([string]$Resolver.Note)
     }
@@ -471,6 +515,35 @@ function Get-WingetVersion {
     }
 }
 
+function Get-CaskTapMetadata {
+    param([string]$Package)
+    $m = [regex]::Match($Package, '^([^/]+)/([^/]+)/([^/]+)$')
+    if (-not $m.Success) { return $null }
+    $owner = $m.Groups[1].Value
+    $tap = $m.Groups[2].Value
+    $token = $m.Groups[3].Value
+    $repo = if ($tap -match '^homebrew-') { $tap } else { "homebrew-$tap" }
+    $lastErr = ''
+    foreach ($branch in @('main', 'master')) {
+        $rawUrl = "https://raw.githubusercontent.com/$owner/$repo/$branch/Casks/$token.rb"
+        try {
+            $text = Get-Text -Url $rawUrl -Headers $script:PlainHeaders
+            $vm = [regex]::Match($text, '(?m)^\s*version\s+["'']([^"'']+)["'']')
+            if (-not $vm.Success) { throw 'cask version not found' }
+            $hm = [regex]::Match($text, '(?m)^\s*homepage\s+["'']([^"'']+)["'']')
+            $homepage = if ($hm.Success) { $hm.Groups[1].Value.Trim() } else { '' }
+            return [pscustomobject]@{
+                Version   = $vm.Groups[1].Value.Trim()
+                Homepage  = $homepage
+                SourceUrl = $rawUrl
+            }
+        } catch {
+            $lastErr = $_.Exception.Message
+        }
+    }
+    throw ("cask tap metadata unavailable: " + $lastErr)
+}
+
 function Get-ManagerCandidate {
     param($Row, [string]$TargetOs)
     $manager = [string]$Row.manager
@@ -550,11 +623,19 @@ function Get-ManagerCandidate {
                 return New-ManagerResult -Version $ver -Homepage $homepage -SourceUrl $url
             }
             'cask' {
+                if ($package -match '^[^/]+/[^/]+/[^/]+$') {
+                    $meta = Get-CaskTapMetadata -Package $package
+                    $ver = ConvertTo-NormalizedCaskVersion -Value $meta.Version
+                    if ([string]::IsNullOrWhiteSpace($ver)) { return New-Failure 'error' 'cask version invalid after normalization' }
+                    return New-ManagerResult -Version $ver -Homepage $meta.Homepage -SourceUrl $meta.SourceUrl
+                }
                 $token = [uri]::EscapeDataString($package)
                 $url = "https://formulae.brew.sh/api/cask/$token.json"
                 $doc = Get-Json -Url $url -Headers $script:PlainHeaders
-                $ver = [string]$doc.version
-                if ([string]::IsNullOrWhiteSpace($ver)) { return New-Failure 'error' 'cask version missing' }
+                $rawVer = [string]$doc.version
+                if ([string]::IsNullOrWhiteSpace($rawVer)) { return New-Failure 'error' 'cask version missing' }
+                $ver = ConvertTo-NormalizedCaskVersion -Value $rawVer
+                if ([string]::IsNullOrWhiteSpace($ver)) { return New-Failure 'error' 'cask version invalid after normalization' }
                 $homepage = if ($null -ne $doc.PSObject.Properties['homepage']) { [string]$doc.homepage } else { '' }
                 return New-ManagerResult -Version $ver -Homepage $homepage -SourceUrl $url
             }
@@ -597,8 +678,12 @@ function Get-AppUpstream {
             }
         }
         $resolver = $null
-        if ($UpstreamResolvers.ContainsKey($appId)) { $resolver = $UpstreamResolvers[$appId] }
-        elseif ($UpstreamResolvers.ContainsKey($package)) { $resolver = $UpstreamResolvers[$package] }
+        foreach ($key in @("$appId@$TargetOs", "$package@$TargetOs", $appId, $package)) {
+            if (-not [string]::IsNullOrWhiteSpace($key) -and $UpstreamResolvers.ContainsKey($key)) {
+                $resolver = $UpstreamResolvers[$key]
+                break
+            }
+        }
         if ($null -ne $resolver) {
             if ([string]$resolver.Kind -eq 'manager-only') {
                 if ($appId -eq 'spotify' -and $TargetOs -eq 'win') {
@@ -622,10 +707,10 @@ function Get-AppUpstream {
             $auResult = Resolve-ScoopAutoupdate -Manifest $ManagerResult.manifest
             if ($null -ne $auResult -and $auResult.ok) { return $auResult }
         }
-        if ([string]::IsNullOrWhiteSpace($homepage)) { return New-Failure 'no-source' 'homepage metadata missing' }
-        return New-Failure 'no-source' 'no verifiable upstream resolver for homepage'
+        if ([string]::IsNullOrWhiteSpace($homepage)) { return New-Failure 'error' 'homepage metadata missing' }
+        return New-Failure 'error' 'no verifiable upstream resolver for homepage'
     } catch {
-        return New-Failure 'no-source' ("upstream unresolved: " + $_.Exception.Message)
+        return New-Failure 'error' ("upstream unresolved: " + $_.Exception.Message)
     }
 }
 
