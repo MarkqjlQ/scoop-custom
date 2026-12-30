@@ -66,7 +66,7 @@ $UpstreamResolvers = @{
     'coteditor'         = @{ Kind = 'github'; Repo = 'coteditor/CotEditor'; Note = 'app_upstream via official CotEditor GitHub releases' }
     'iina'              = @{ Kind = 'github'; Repo = 'iina/iina'; Note = 'app_upstream via official IINA GitHub releases' }
     'raycast'           = @{ Kind = 'redirect'; Url = 'https://www.raycast.com/download'; Regex = 'Raycast_([0-9]+(?:\.[0-9]+)+)_'; Note = 'app_upstream via official Raycast download redirect' }
-    'betterbird'        = @{ Kind = 'text'; Url = 'https://www.betterbird.eu/downloads/'; Regex = 'Current version:\s*Betterbird\s+([0-9][0-9.]*)'; Note = 'app_upstream via official Betterbird downloads page' }
+    'betterbird'        = @{ Kind = 'text'; Url = 'https://www.betterbird.eu/downloads/'; Regex = 'Current version:\s*Betterbird\s+([0-9][0-9.]*)'; TimeoutSec = 60; Retries = 2; RetryDelaySec = 2; Note = 'app_upstream via official Betterbird downloads page' }
     'nodejs-lts'        = @{ Kind = 'nodejs-lts'; Url = 'https://nodejs.org/dist/index.json'; Note = 'app_upstream via official Node.js dist index (LTS channel)' }
     'spotify'           = @{ Kind = 'manager-only'; Os = 'win'; Note = 'manager-only exception: no verifiable official upstream; Scoop extras manifest is the authoritative source'; OtherOsNote = 'no public stable version on official spotify.com pages (tried https://www.spotify.com/us/download/windows/ and https://www.spotify.com/), official installer https://download.scdn.co/SpotifyFullSetupX64.exe exposes version only in large binary metadata' }
 }
@@ -336,7 +336,19 @@ function Invoke-UpstreamResolver {
     }
     if ($kind -eq 'text') {
         $url = [string]$Resolver.Url
-        $text = Get-Text -Url $url -Headers $script:PlainHeaders
+        $timeoutSec = if ($Resolver.ContainsKey('TimeoutSec')) { [int]$Resolver['TimeoutSec'] } else { $RequestTimeoutSec }
+        $retries = if ($Resolver.ContainsKey('Retries')) { [int]$Resolver['Retries'] } else { 0 }
+        $retryDelaySec = if ($Resolver.ContainsKey('RetryDelaySec')) { [int]$Resolver['RetryDelaySec'] } else { 2 }
+        $text = $null
+        for ($attempt = 0; ; $attempt++) {
+            try {
+                $text = Get-Text -Url $url -Headers $script:PlainHeaders -TimeoutSec $timeoutSec
+                break
+            } catch {
+                if ($attempt -ge $retries) { throw }
+                Start-Sleep -Seconds ($retryDelaySec * ($attempt + 1))
+            }
+        }
         $rx = [string]$Resolver.Regex
         $matchList = @([regex]::Matches($text, $rx))
         if ($matchList.Count -lt 1) { throw 'version pattern not found' }
