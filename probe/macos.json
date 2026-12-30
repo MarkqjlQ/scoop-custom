@@ -1,7 +1,7 @@
 {
   "schema_version": "v1",
   "os": "macos",
-  "generated_at": "2026-12-30T10:49:08Z",
+  "generated_at": "2026-12-30T14:21:51Z",
   "targets_fingerprint": "25c4e01e7e1a8c44898ef0f3f2584bfcd77a3ec6160187975858ad4748f5b562",
   "entries": [
     {
@@ -24,7 +24,7 @@
           "url": "https://update.code.visualstudio.com/api/update/darwin/stable/latest"
         }
       ],
-      "checked_at": "2026-12-30T10:49:08Z",
+      "checked_at": "2026-12-30T14:21:51Z",
       "status": "ok",
       "note": "app_upstream via official VS Code macOS stable update API"
     },
@@ -48,7 +48,7 @@
           "url": "https://github.com/obsidianmd/obsidian-releases/releases/latest"
         }
       ],
-      "checked_at": "2026-12-30T10:49:08Z",
+      "checked_at": "2026-12-30T14:21:51Z",
       "status": "ok",
       "note": "app_upstream via official obsidian-releases repository"
     },
@@ -72,7 +72,7 @@
           "url": "https://opencode.ai/update/api/latest/desktop/opencode"
         }
       ],
-      "checked_at": "2026-12-30T10:49:08Z",
+      "checked_at": "2026-12-30T14:21:51Z",
       "status": "ok",
       "note": "app_upstream via official opencode update API"
     },
@@ -96,7 +96,7 @@
           "url": "https://opencode.ai/update/api/latest/cli/opencode"
         }
       ],
-      "checked_at": "2026-12-30T10:49:08Z",
+      "checked_at": "2026-12-30T14:21:51Z",
       "status": "ok",
       "note": "app_upstream via official opencode update API"
     },
@@ -120,7 +120,7 @@
           "url": "https://upgrade.zenithspace.net/upgrade_server/v2/check_upgrade?app_id=APP_ZSPACE_DESKTOP_WIN&app_version=V0.0.0&nas_id=&plat=app&channel=zspace&skip_app_sync_upgrade=1"
         }
       ],
-      "checked_at": "2026-12-30T10:49:08Z",
+      "checked_at": "2026-12-30T14:21:51Z",
       "status": "ok",
       "note": "app_upstream via official zspace check_upgrade API"
     },
@@ -144,7 +144,7 @@
           "url": "https://github.com/concord-net/FlClash/releases/latest"
         }
       ],
-      "checked_at": "2026-12-30T10:49:08Z",
+      "checked_at": "2026-12-30T14:21:51Z",
       "status": "ok",
       "note": ""
     },
@@ -168,7 +168,7 @@
           "url": "https://github.com/p0deje/Maccy/releases/latest"
         }
       ],
-      "checked_at": "2026-12-30T10:49:08Z",
+      "checked_at": "2026-12-30T14:21:51Z",
       "status": "ok",
       "note": "app_upstream via official Maccy GitHub releases"
     },
@@ -192,7 +192,7 @@
           "url": "https://git-scm.com/install/mac"
         }
       ],
-      "checked_at": "2026-12-30T10:49:08Z",
+      "checked_at": "2026-12-30T14:21:51Z",
       "status": "ok",
       "note": "app_upstream via official Git for macOS install page"
     },
@@ -216,7 +216,7 @@
           "url": "https://www.python.org/ftp/python/"
         }
       ],
-      "checked_at": "2026-12-30T10:49:08Z",
+      "checked_at": "2026-12-30T14:21:51Z",
       "status": "ok",
       "note": "app_upstream via official python.org FTP releases"
     },
@@ -240,7 +240,7 @@
           "url": "https://github.com/keepassxreboot/keepassxc/releases/latest"
         }
       ],
-      "checked_at": "2026-12-30T10:49:08Z",
+      "checked_at": "2026-12-30T14:21:51Z",
       "status": "ok",
       "note": "app_upstream via official KeePassXC GitHub releases"
     },
@@ -264,7 +264,7 @@
           "url": "https://github.com/coteditor/CotEditor/releases/latest"
         }
       ],
-      "checked_at": "2026-12-30T10:49:08Z",
+      "checked_at": "2026-12-30T14:21:51Z",
       "status": "ok",
       "note": "app_upstream via official CotEditor GitHub releases"
     },
@@ -288,7 +288,7 @@
           "url": "https://www.raycast.com/download"
         }
       ],
-      "checked_at": "2026-12-30T10:49:08Z",
+      "checked_at": "2026-12-30T14:21:51Z",
       "status": "ok",
       "note": "app_upstream via official Raycast download redirect"
     },
@@ -312,7 +312,7 @@
           "url": "https://github.com/iina/iina/releases/latest"
         }
       ],
-      "checked_at": "2026-12-30T10:49:08Z",
+      "checked_at": "2026-12-30T14:21:51Z",
       "status": "ok",
       "note": "app_upstream via official IINA GitHub releases"
     },
@@ -332,7 +332,7 @@
           "url": "https://formulae.brew.sh/api/cask/spotify.json"
         }
       ],
-      "checked_at": "2026-12-30T10:49:08Z",
+      "checked_at": "2026-12-30T14:21:51Z",
       "status": "ok",
       "note": "app_upstream no-source: no public stable version on official spotify.com pages (tried https://www.spotify.com/us/download/windows/ and https://www.spotify.com/), official installer https://download.scdn.co/SpotifyFullSetupX64.exe exposes version only in large binary metadata"
     },
@@ -356,7 +356,7 @@
           "url": "https://github.com/pawelsalawa/letos/releases/latest"
         }
       ],
-      "checked_at": "2026-12-30T10:49:08Z",
+      "checked_at": "2026-12-30T14:21:51Z",
       "status": "ok",
       "note": "app_upstream via official letos GitHub releases"
     },
@@ -380,7 +380,7 @@
           "url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/latest"
         }
       ],
-      "checked_at": "2026-12-30T10:49:08Z",
+      "checked_at": "2026-12-30T14:21:51Z",
       "status": "ok",
       "note": "app_upstream via official Beekeeper Studio GitHub releases"
     },
@@ -404,7 +404,7 @@
           "url": "https://github.com/Auto-Explore/GitComet/releases/latest"
         }
       ],
-      "checked_at": "2026-12-30T10:49:08Z",
+      "checked_at": "2026-12-30T14:21:51Z",
       "status": "ok",
       "note": "app_upstream via official GitComet GitHub releases"
     },
@@ -424,7 +424,7 @@
           "url": "https://formulae.brew.sh/api/cask/genoffice.json"
         }
       ],
-      "checked_at": "2026-12-30T10:49:08Z",
+      "checked_at": "2026-12-30T14:21:51Z",
       "status": "ok",
       "note": "app_upstream error: no verifiable upstream resolver for homepage"
     },
@@ -444,7 +444,7 @@
           "url": "https://formulae.brew.sh/api/formula/node.json"
         }
       ],
-      "checked_at": "2026-12-30T10:49:08Z",
+      "checked_at": "2026-12-30T14:21:51Z",
       "status": "error",
       "note": "app_upstream error: no verifiable upstream resolver for homepage"
     }
