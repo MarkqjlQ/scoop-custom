@@ -67,6 +67,7 @@ $UpstreamResolvers = @{
     'iina'              = @{ Kind = 'github'; Repo = 'iina/iina'; Note = 'app_upstream via official IINA GitHub releases' }
     'raycast'           = @{ Kind = 'redirect'; Url = 'https://www.raycast.com/download'; Regex = 'Raycast_([0-9]+(?:\.[0-9]+)+)_'; Note = 'app_upstream via official Raycast download redirect' }
     'betterbird'        = @{ Kind = 'text'; Url = 'https://www.betterbird.eu/downloads/'; Regex = 'Current version:\s*Betterbird\s+([0-9][0-9.]*)'; Note = 'app_upstream via official Betterbird downloads page' }
+    'nodejs-lts'        = @{ Kind = 'nodejs-lts'; Url = 'https://nodejs.org/dist/index.json'; Note = 'app_upstream via official Node.js dist index (LTS channel)' }
     'spotify'           = @{ Kind = 'manager-only'; Os = 'win'; Note = 'manager-only exception: no verifiable official upstream; Scoop extras manifest is the authoritative source'; OtherOsNote = 'no public stable version on official spotify.com pages (tried https://www.spotify.com/us/download/windows/ and https://www.spotify.com/), official installer https://download.scdn.co/SpotifyFullSetupX64.exe exposes version only in large binary metadata' }
 }
 
@@ -281,6 +282,30 @@ function Invoke-UpstreamResolver {
         $ver = ConvertTo-NormalizedVersion -Value ([string]$raw) -VersionRegex ([string]$Resolver.VersionRegex) -Replacement ([string]$Resolver.Replacement)
         if ([string]::IsNullOrWhiteSpace($ver)) { throw 'version field empty' }
         return New-UpstreamOk -Version $ver -SourceUrl $url -Note ([string]$Resolver.Note)
+    }
+    if ($kind -eq 'nodejs-lts') {
+        $url = [string]$Resolver.Url
+        $doc = Get-Json -Url $url -Headers $script:PlainHeaders
+        $ltsVersion = ''
+        foreach ($item in @($doc)) {
+            if ($null -eq $item) { continue }
+            $ltsProp = $item.PSObject.Properties['lts']
+            if ($null -eq $ltsProp) { continue }
+            $ltsVal = $ltsProp.Value
+            if ($ltsVal -is [bool]) {
+                if (-not $ltsVal) { continue }
+            } elseif ([string]::IsNullOrWhiteSpace([string]$ltsVal)) {
+                continue
+            }
+            $verProp = $item.PSObject.Properties['version']
+            if ($null -eq $verProp) { continue }
+            $cand = ConvertTo-NormalizedVersion -Value ([string]$verProp.Value) -VersionRegex '^v?(\d+(?:\.\d+)+)$'
+            if ([string]::IsNullOrWhiteSpace($cand)) { continue }
+            $ltsVersion = $cand
+            break
+        }
+        if ([string]::IsNullOrWhiteSpace($ltsVersion)) { throw 'no LTS release in nodejs dist index' }
+        return New-UpstreamOk -Version $ltsVersion -SourceUrl $url -Note ([string]$Resolver.Note)
     }
     if ($kind -eq 'redirect') {
         $url = [string]$Resolver.Url
