@@ -1,7 +1,7 @@
 {
   "schema_version": "v1",
   "os": "win",
-  "generated_at": "2027-01-01T22:40:07Z",
+  "generated_at": "2027-01-02T03:20:16Z",
   "targets_fingerprint": "d644177d55f9510532bc9bd5abd0b398737a0b68aac5b85fde0c8f8651333df1",
   "entries": [
     {
@@ -24,7 +24,7 @@
           "url": "https://github.com/Koimsurai/Arke/releases/latest"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": ""
     },
@@ -48,7 +48,7 @@
           "url": "https://github.com/Flow-Launcher/Flow.Launcher/releases/latest"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": ""
     },
@@ -72,7 +72,7 @@
           "url": "https://www.voidtools.com/downloads/"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": "app_upstream via official voidtools downloads page"
     },
@@ -96,7 +96,7 @@
           "url": "https://update.code.visualstudio.com/api/update/win32-x64/stable/latest"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": "app_upstream via official VS Code stable update API"
     },
@@ -120,7 +120,7 @@
           "url": "https://github.com/obsidianmd/obsidian-releases/releases/latest"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": "app_upstream via official obsidian-releases repository"
     },
@@ -144,7 +144,7 @@
           "url": "https://opencode.ai/update/api/latest/desktop/opencode"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": "app_upstream via official opencode update API"
     },
@@ -168,7 +168,7 @@
           "url": "https://release.tinymediamanager.org/download_v5.html"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": "app_upstream via official tinyMediaManager release site"
     },
@@ -192,7 +192,7 @@
           "url": "https://github.com/concord-net/FlClash/releases/latest"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": ""
     },
@@ -216,7 +216,7 @@
           "url": "https://github.com/sumatrapdfreader/sumatrapdf/releases/latest"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": "app_upstream via official SumatraPDF GitHub releases"
     },
@@ -240,7 +240,7 @@
           "url": "https://www.pdfgear.com/download/"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": "app_upstream via official PDFgear download page"
     },
@@ -264,7 +264,7 @@
           "url": "https://github.com/ip7z/7zip/releases/latest"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": "app_upstream via scoop manifest checkver (GitHub)"
     },
@@ -288,7 +288,7 @@
           "url": "https://upgrade.zenithspace.net/upgrade_server/v2/check_upgrade?app_id=APP_ZSPACE_DESKTOP_WIN&app_version=V0.0.0&nas_id=&plat=app&channel=zspace&skip_app_sync_upgrade=1"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": "app_upstream via official zspace check_upgrade API"
     },
@@ -312,7 +312,7 @@
           "url": "https://github.com/git-for-windows/git/releases/latest"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": "app_upstream via official Git for Windows GitHub releases"
     },
@@ -336,7 +336,7 @@
           "url": "https://www.python.org/ftp/python/"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": "app_upstream via official python.org FTP releases"
     },
@@ -360,7 +360,7 @@
           "url": "https://github.com/keepassxreboot/keepassxc/releases/latest"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": "app_upstream via official KeePassXC GitHub releases"
     },
@@ -380,7 +380,7 @@
           "url": "https://github.com/microsoft/winget-pkgs"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": "app_upstream no-source: no comparable official client version published by Steam (steam_client_win64 manifest only exposes a client build number, not a version comparable with winget)"
     },
@@ -404,7 +404,7 @@
           "url": "https://github.com/zufuliu/notepad4/releases/latest"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": ""
     },
@@ -428,7 +428,7 @@
           "url": "https://github.com/mpvnet-player/mpv.net/releases/latest"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": ""
     },
@@ -449,7 +449,7 @@
           "url": "https://raw.githubusercontent.com/ScoopInstaller/Extras/master/bucket/spotify.json"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": "manager-only exception: no verifiable official upstream; Scoop extras manifest is the authoritative source"
     },
@@ -473,7 +473,7 @@
           "url": "https://github.com/pawelsalawa/letos/releases/latest"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": "app_upstream via official letos GitHub releases"
     },
@@ -497,7 +497,7 @@
           "url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/latest"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": "app_upstream via official Beekeeper Studio GitHub releases"
     },
@@ -521,7 +521,7 @@
           "url": "https://github.com/Ray-lea/Argus/releases/latest"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": ""
     },
@@ -545,7 +545,7 @@
           "url": "https://github.com/Auto-Explore/GitComet/releases/latest"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": "app_upstream via official GitComet GitHub releases"
     },
@@ -569,7 +569,7 @@
           "url": "https://www.betterbird.eu/downloads/"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": "app_upstream via official Betterbird downloads page"
     },
@@ -593,7 +593,7 @@
           "url": "https://geekuninstaller.com/download"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": "app_upstream via official geekuninstaller download page"
     },
@@ -604,7 +604,7 @@
       "package": "smooth",
       "bucket": "custom",
       "selfupdate": "n",
-      "manager_candidate": "0.7.1",
+      "manager_candidate": "0.7.2",
       "app_upstream": "0.7.2",
       "benchmark": "0.7.2",
       "sources": [
@@ -617,7 +617,7 @@
           "url": "https://github.com/fursonek/smooth/releases/latest"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": ""
     },
@@ -641,7 +641,7 @@
           "url": "https://github.com/genspark-ai/genoffice/releases/latest"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": "app_upstream via scoop manifest checkver (GitHub)"
     },
@@ -665,7 +665,7 @@
           "url": "https://nodejs.org/dist/index.json"
         }
       ],
-      "checked_at": "2027-01-01T22:40:07Z",
+      "checked_at": "2027-01-02T03:20:16Z",
       "status": "ok",
       "note": "app_upstream via official Node.js dist index (LTS channel)"
     }
